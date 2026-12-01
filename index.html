@@ -562,8 +562,8 @@ const VO={
  heroT:{en:'Talk to Saathi',hi:'साथी से बात करें'},
  heroSub:{en:'Speak Hindi or English',hi:'हिंदी या अंग्रेज़ी में बोलें'},
  tapSpeak:{en:'Tap the mic and speak',hi:'माइक दबाएँ और बोलें'},
- listening:{en:'Listening…',hi:'सुन रहा हूँ…'},
- speaking:{en:'Saathi is talking',hi:'साथी बोल रहा है'},
+ listening:{en:'Listening…',hi:'सुन रही हूँ…'},
+ speaking:{en:'Saathi is talking',hi:'साथी बोल रही है'},
  noMic:{en:'No mic here. Type or tap below.',hi:'यहाँ माइक नहीं। नीचे लिखें या टैप करें।'},
  micDenied:{en:'Mic is off. Type or tap below.',hi:'माइक बंद है। नीचे लिखें या टैप करें।'},
  voiceOn:{en:'Sound on',hi:'आवाज़ चालू'},
@@ -576,8 +576,8 @@ const VO={
  note:{en:'Pre-written answers, not live AI. Saathi never asks for OTP, PIN or Aadhaar.',hi:'पहले से लिखे जवाब, लाइव AI नहीं। साथी कभी OTP, PIN या आधार नहीं माँगता।'}
 };
 const SAY={
- greet:{en:'Namaste. I am Saathi. I can help with NREGA wages, certificates at a CSC, and complaints. Tell me, what happened?',hi:'नमस्ते। मैं साथी हूँ। मैं नरेगा मज़दूरी, CSC पर प्रमाण-पत्र और शिकायत में मदद कर सकता हूँ। बताइए, क्या हुआ?'},
- wage:{en:'I can help with that. How many days ago did your work end? Just say the number.',hi:'मैं मदद करता हूँ। आपका काम कितने दिन पहले ख़त्म हुआ? बस संख्या बताइए।'},
+ greet:{en:'Namaste. I am Saathi. I can help with NREGA wages, certificates at a CSC, and complaints. Tell me, what happened?',hi:'नमस्ते। मैं साथी हूँ। मैं नरेगा मज़दूरी, CSC पर प्रमाण-पत्र और शिकायत में मदद कर सकती हूँ। बताइए, क्या हुआ?'},
+ wage:{en:'I can help with that. How many days ago did your work end? Just say the number.',hi:'मैं मदद करती हूँ। आपका काम कितने दिन पहले ख़त्म हुआ? बस संख्या बताइए।'},
  daysLate:{en:n=>`${n} days is more than the 15 days allowed, so your payment is late. This is not your fault. Ask your Gram Rozgar Sevak whether the payment was sent or rejected. You may also be owed delay compensation. Do you want to make a written complaint?`,hi:n=>`${n} दिन, तय 15 दिन से ज़्यादा हैं, यानी आपका भुगतान देर से है। यह आपकी ग़लती नहीं है। ग्राम रोज़गार सेवक से पूछिए कि भुगतान भेजा गया या रिजेक्ट हुआ। आपको देरी का मुआवज़ा भी मिल सकता है। क्या आप लिखित शिकायत करना चाहते हैं?`},
  daysOk:{en:n=>`${n} days is still within the 15 days allowed. Check with your Gram Rozgar Sevak before you travel to the bank, so you don’t make a wasted trip. If the money hasn’t come after 15 days, talk to me again.`,hi:n=>`${n} दिन अभी तय 15 दिन के अंदर हैं। बैंक जाने से पहले ग्राम रोज़गार सेवक से पूछ लीजिए, ताकि चक्कर बेकार न जाए। 15 दिन बाद भी पैसा न आए तो मुझसे फिर बात कीजिए।`},
  daysUnknown:{en:'I didn’t catch the number. How many days ago did the work end? For example, say twenty.',hi:'मुझे संख्या समझ नहीं आई। काम कितने दिन पहले ख़त्म हुआ? जैसे, बीस बोलिए।'},
@@ -585,7 +585,7 @@ const SAY={
  cert:{en:'For an income, caste or residence certificate, carry identity proof, address proof and a photo. In the Jharkhand example the official fee is 30 rupees, but check your state’s rate list. Ask to see the rate list and take a printed receipt. Were you asked to pay more?',hi:'आय, जाति या निवास प्रमाण-पत्र के लिए पहचान पत्र, पते का प्रमाण और फ़ोटो ले जाइए। झारखंड के उदाहरण में सरकारी फ़ीस 30 रुपये है, पर अपने राज्य की रेट लिस्ट देखिए। रेट लिस्ट दिखाने को कहिए और छपी रसीद लीजिए। क्या आपसे ज़्यादा पैसे माँगे गए?'},
  over:{en:'You should pay only the fee on the official rate list. Ask for a receipt for the full amount you paid. The CSC district manager handles complaints against operators. Do you want to make a written complaint now?',hi:'आपको सिर्फ़ सरकारी रेट लिस्ट वाली फ़ीस देनी है। जितना दिया, उसकी पूरी रसीद माँगिए। ऑपरेटर की शिकायत CSC ज़िला प्रबंधक सुनते हैं। क्या आप अभी लिखित शिकायत करना चाहते हैं?'},
  cStart:{en:'Okay, let’s write it down. Where did this happen? For example, the CSC in your ward, or the bank branch.',hi:'ठीक है, इसे लिख लेते हैं। यह कहाँ हुआ? जैसे, आपके वार्ड का CSC, या बैंक शाखा।'},
- cWhat:{en:p=>`Got it: ${p}. Now tell me in one line what happened.`,hi:p=>`समझ गया: ${p}। अब एक लाइन में बताइए कि क्या हुआ।`},
+ cWhat:{en:p=>`Got it: ${p}. Now tell me in one line what happened.`,hi:p=>`समझ गई: ${p}। अब एक लाइन में बताइए कि क्या हुआ।`},
  cDone:{en:(d,p,w)=>`I have written your complaint: on ${d}, at ${p}, ${w}. Open your letter to copy it and see where to submit it. Ask for a dated receipt when you hand it in.`,hi:(d,p,w)=>`मैंने आपकी शिकायत लिख ली है: ${d} को, ${p} पर, ${w}। अपना पत्र खोलकर इसे कॉपी कीजिए और देखिए कहाँ जमा करना है। जमा करते समय तारीख़ वाली पावती ज़रूर लीजिए।`},
  status:{en:'For a certificate, check the application number on your receipt at the e-District portal or any CSC. For wages, your Gram Rozgar Sevak can see whether the payment was sent.',hi:'प्रमाण-पत्र के लिए रसीद पर लिखे आवेदन नंबर से ई-डिस्ट्रिक्ट पोर्टल या किसी भी CSC पर स्टेटस देखिए। मज़दूरी के लिए ग्राम रोज़गार सेवक देख सकते हैं कि भुगतान भेजा गया या नहीं।'},
  rejected:{en:'Rejected usually means your name, account number or Aadhaar link does not match the records. The wages are still yours. Ask the block office for the reason in writing and ask them to resend the payment.',hi:'रिजेक्ट का मतलब आम तौर पर यह है कि आपका नाम, खाता नंबर या आधार लिंक रिकॉर्ड से मेल नहीं खाता। मज़दूरी फिर भी आपकी है। ब्लॉक ऑफ़िस से कारण लिखित में माँगिए और भुगतान दोबारा भेजने को कहिए।'},
@@ -593,8 +593,8 @@ const SAY={
  otp:{en:'Please stop. Don’t tell me or anyone your OTP, PIN or Aadhaar number. I never need it. Type an OTP only into the official machine or app, yourself.',hi:'रुकिए। अपना OTP, PIN या आधार नंबर मुझे या किसी को मत बताइए। मुझे इसकी कभी ज़रूरत नहीं। OTP सिर्फ़ सरकारी मशीन या ऐप में ख़ुद टाइप कीजिए।'},
  no:{en:'Okay. Is there anything else I can help with?',hi:'ठीक है। क्या मैं किसी और चीज़ में मदद करूँ?'},
  thanks:{en:'You’re welcome. Remember to keep your receipts. Namaste.',hi:'आपका स्वागत है। अपनी रसीदें सँभालकर रखिए। नमस्ते।'},
- miss:{en:'Sorry, I didn’t understand. You can say: my wages haven’t come, my thumbprint failed, or I want to make a complaint.',hi:'माफ़ कीजिए, मैं समझ नहीं पाया। आप बोल सकते हैं: मेरी मज़दूरी नहीं आई, मेरा अँगूठा नहीं लगा, या मुझे शिकायत करनी है।'},
- miss2:{en:'Sorry, I’m still not getting it. ',hi:'माफ़ कीजिए, मैं अब भी नहीं समझ पा रहा। '}
+ miss:{en:'Sorry, I didn’t understand. You can say: my wages haven’t come, my thumbprint failed, or I want to make a complaint.',hi:'माफ़ कीजिए, मैं समझ नहीं पाई। आप बोल सकते हैं: मेरी मज़दूरी नहीं आई, मेरा अँगूठा नहीं लगा, या मुझे शिकायत करनी है।'},
+ miss2:{en:'Sorry, I’m still not getting it. ',hi:'माफ़ कीजिए, मैं अब भी नहीं समझ पा रही। '}
 };
 const SUG={
  wage:['cash',{en:'Wages not come',hi:'मज़दूरी नहीं आई'}],
@@ -625,7 +625,7 @@ const KW={
  greet:['hello','hi ','namaste','नमस्ते','help','मदद','हेलो']
 };
 KW.update=['change','update','correct','badal','बदल','सुधार','अपडेट','चेंज','करेक्शन'];
-SAY.upd={en:'Sure, I can help you change your details. Show the QR code on your document to the camera, and I will read your record. This is a demo that works with sample documents only.',hi:'ज़रूर, मैं आपका विवरण बदलने में मदद करूँगा। अपने डॉक्यूमेंट का QR कोड कैमरे को दिखाइए, मैं आपका रिकॉर्ड पढ़ लूँगा। यह डेमो है, सिर्फ़ नमूना डॉक्यूमेंट्स के साथ चलता है।'};
+SAY.upd={en:'Sure, I can help you change your details. Show the QR code on your document to the camera, and I will read your record. This is a demo that works with sample documents only.',hi:'ज़रूर, मैं आपका विवरण बदलने में मदद करूँगी। अपने डॉक्यूमेंट का QR कोड कैमरे को दिखाइए, मैं आपका रिकॉर्ड पढ़ लूँगी। यह डेमो है, सिर्फ़ नमूना डॉक्यूमेंट्स के साथ चलता है।'};
 SUG.upd=['qr',{en:'Change Aadhaar photo',hi:'आधार फ़ोटो बदलें'}];
 SUGSAY.upd={en:'I want to change the photo in my Aadhaar',hi:'मुझे आधार कार्ड में फ़ोटो बदलवानी है'};
 const NUMW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,fifteen:15,twenty:20,'twenty five':25,thirty:30,forty:40,
@@ -640,7 +640,7 @@ function vReset(){convo=[{who:'agent',text:L(SAY.greet)}];vctx={pending:null,off
 function reply(text,chips,opts={}){
   convo.push({who:'agent',text,warn:!!opts.warn,form:!!opts.form,upd:!!opts.upd});vChips=chips||[];
   if(view==='voice')renderVoice();
-  return speak(text);
+  return speak(text,opts.audio);
 }
 function route(raw){
   const t=' '+raw.toLowerCase().trim()+' ';
@@ -649,10 +649,10 @@ function route(raw){
     const n=parseNum(t);
     if(n==null)return reply(L(SAY.daysUnknown),['d20','d7']);
     vctx.pending=null;
-    if(n>15){vctx.offer='complaint';vctx.what=lang==='hi'?`काम ख़त्म होने के ${n} दिन बाद भी मज़दूरी नहीं आई`:`my wages have not come ${n} days after the work ended`;return reply(SAY.daysLate[lang](n),['yes','no'])}
-    return reply(SAY.daysOk[lang](n),['thumb','status','human']);
+    if(n>15){vctx.offer='complaint';vctx.what=lang==='hi'?`काम ख़त्म होने के ${n} दिन बाद भी मज़दूरी नहीं आई`:`my wages have not come ${n} days after the work ended`;return reply(SAY.daysLate[lang](n),['yes','no'],{audio:'daysLate'})}
+    return reply(SAY.daysOk[lang](n),['thumb','status','human'],{audio:'daysOk'});
   }
-  if(vctx.pending==='place'){vctx.place=raw.trim();vctx.pending='what';return reply(SAY.cWhat[lang](vctx.place),[])}
+  if(vctx.pending==='place'){vctx.place=raw.trim();vctx.pending='what';return reply(SAY.cWhat[lang](vctx.place),[],{audio:'cWhat'})}
   if(vctx.pending==='what'){
     vctx.what=raw.trim();vctx.pending=null;const n=parseNum(t);if(n&&(has(t,['₹','rupee','रुपये','रुपए','rs'])||has(t,KW.over)))vctx.paid=String(n);
     return finishComplaint();
@@ -677,7 +677,7 @@ function route(raw){
   if(has(t,KW.human))return reply(L(SAY.human),['complaint']);
   if(has(t,KW.greet))return reply(L(SAY.greet),['wage','thumb','cert','complaint']);
   vctx.misses++;
-  if(vctx.misses>=2){vctx.misses=0;return reply(L(SAY.miss2)+L(SAY.human),['wage','thumb','complaint'])}
+  if(vctx.misses>=2){vctx.misses=0;return reply(L(SAY.miss2)+L(SAY.human),['wage','thumb','complaint'],{audio:'miss2'})}
   return reply(L(SAY.miss),['wage','thumb','complaint']);
 }
 function startComplaint(){vctx.pending='place';vctx.offer=null;return reply(L(SAY.cStart),[])}
@@ -686,7 +686,7 @@ function finishComplaint(){
   const issueId=s==='csc'?((vctx.paid||/ज़्यादा|ज्यादा|extra|more|fee|फ़ीस/i.test(vctx.what))?'over':'nostat'):(/thumb|finger|अँगूठा|अंगूठा|biometric/i.test(vctx.what)?'bio':'notcome');
   store.set('ss_draft_'+s,{date:d,place:vctx.place,issue:issueId,paid:vctx.paid,detail:vctx.what});
   vctx.formSvc=s;
-  return reply(SAY.cDone[lang](d,vctx.place,vctx.what),['human'],{form:true});
+  return reply(SAY.cDone[lang](d,vctx.place,vctx.what),['human'],{form:true,audio:'cDone'});
 }
 function userSays(text){
   if(!text||!text.trim())return Promise.resolve();
@@ -694,16 +694,55 @@ function userSays(text){
   if(view==='voice')renderVoice();
   return route(text);
 }
-function speak(text){
-  if(!voiceOn)return Promise.resolve();
-  if(tts){return tts.speak(text,{language:lang==='hi'?'hi':'en'}).catch(e=>{if(e&&(e.code==='not_granted'||e.code==='unavailable')){tts=null;ttsBlocked=true;vRefreshState()}})}
-  if(!ttsBlocked&&'speechSynthesis' in window){
-    return new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='hi'?'hi-IN':'en-IN';u.rate=.95;
-      u.onstart=()=>{vState='speaking';vRefreshState()};u.onend=u.onerror=()=>{vState='idle';vRefreshState();res()};speechSynthesis.speak(u);setTimeout(res,Math.min(30000,text.length*90))}catch(e){res()}});
-  }
-  return Promise.resolve();
+const CLIPS=['greet','wage','daysLate','daysOk','daysUnknown','thumb','cert','over','cStart','cWhat','cDone','status','rejected','human','otp','no','thanks','miss','miss2','upd','uScan','uFound','uPhoto','uText','uReview','uDone'];
+let curAudio=null, speakSeq=0, ttsNoHi=false;
+function clipFor(text){for(const k of CLIPS){const v=SAY[k]&&SAY[k][lang];if(typeof v==='string'&&v===text)return k}return null}
+function setSpeaking(on){vState=on?'speaking':(vState==='speaking'?'idle':vState);vRefreshState()}
+function playClip(key,seq){return new Promise((res,rej)=>{
+  let a;try{a=new Audio('audio/'+lang+'/'+key+'.m4a')}catch(e){rej(e);return}
+  curAudio=a;
+  a.onplaying=()=>{if(seq===speakSeq)setSpeaking(true)};
+  a.onended=()=>{if(curAudio===a)curAudio=null;if(seq===speakSeq)setSpeaking(false);res()};
+  a.onerror=()=>{if(curAudio===a)curAudio=null;rej(new Error('clip'))};
+  const p=a.play();if(p&&p.catch)p.catch(rej);
+})}
+try{if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>{})}}catch(e){}
+function pickVoice(){try{const vs=speechSynthesis.getVoices();const want=lang==='hi'?['hi-in','hi']:['en-in','en-gb','en'];
+  for(const w of want){const v=vs.find(v=>v.lang.replace('_','-').toLowerCase().startsWith(w));if(v)return v}}catch(e){}return null}
+function browserSpeak(text,seq){
+  if(!('speechSynthesis' in window))return Promise.resolve();
+  return new Promise(res=>{try{
+    speechSynthesis.cancel();
+    const v=pickVoice();
+    const parts=text.split(/(?<=[।.?!])\s+/).filter(Boolean);
+    let i=0;const next=()=>{
+      if(seq!==speakSeq||i>=parts.length){if(seq===speakSeq)setSpeaking(false);res();return}
+      const u=new SpeechSynthesisUtterance(parts[i++]);u.lang=lang==='hi'?'hi-IN':'en-IN';if(v)u.voice=v;u.rate=.95;
+      u.onstart=()=>setSpeaking(true);u.onend=next;u.onerror=next;speechSynthesis.speak(u);
+    };next();
+  }catch(e){res()}});
 }
-function stopSpeaking(){try{tts&&tts.stop().catch(()=>{})}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(vState==='speaking')vState='idle';vRefreshState()}
+function speak(text,key){
+  if(!voiceOn)return Promise.resolve();
+  const seq=++speakSeq;
+  try{if(curAudio){curAudio.pause();curAudio=null}}catch(e){}
+  key=key||clipFor(text);
+  const fallback=()=>{
+    if(seq!==speakSeq)return;
+    if(tts&&!(lang==='hi'&&ttsNoHi)){
+      return tts.speak(text,{language:lang==='hi'?'hi':'en'}).catch(e=>{
+        const c=e&&e.code;
+        if(c==='not_granted'){tts=null;ttsBlocked=true;return}
+        if(c==='unavailable'||c==='invalid_argument'||c==='upstream_error'){if(lang==='hi')ttsNoHi=true;return browserSpeak(text,seq)}
+      });
+    }
+    if(ttsBlocked)return;
+    return browserSpeak(text,seq);
+  };
+  if(key)return playClip(key,seq).catch(fallback);
+  return Promise.resolve(fallback());
+}
+function stopSpeaking(){speakSeq++;try{if(curAudio){curAudio.pause();curAudio=null}}catch(e){}try{tts&&tts.stop().catch(()=>{})}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(vState==='speaking')vState='idle';vRefreshState()}
 function vRefreshState(){
   const st=document.getElementById('vstage');if(!st)return;
   st.classList.toggle('speaking',vState==='speaking');st.classList.toggle('listening',vState==='listening');
@@ -994,7 +1033,7 @@ const UT={
  stopCam:{en:'Stop camera',hi:'कैमरा बंद करें'},
  camOff:{en:'Camera is off',hi:'कैमरा बंद है'},
  camNo:{en:'Camera is not available here. Use a sample document instead.',hi:'यहाँ कैमरा उपलब्ध नहीं है। नमूना डॉक्यूमेंट इस्तेमाल करें।'},
- scanning:{en:'Looking for a QR code…',hi:'QR कोड ढूँढ रहा हूँ…'},
+ scanning:{en:'Looking for a QR code…',hi:'QR कोड ढूँढ रही हूँ…'},
  realQr:{en:'This QR is not a sample document. It was not read or saved. Use a sample document for the demo.',hi:'यह QR नमूना डॉक्यूमेंट का नहीं है। इसे पढ़ा या सेव नहीं किया गया। डेमो के लिए नमूना डॉक्यूमेंट इस्तेमाल करें।'},
  samples:{en:'Sample documents',hi:'नमूना डॉक्यूमेंट'},
  samplesP:{en:'Show one of these QR codes from another phone, or tap “Use”.',hi:'इनमें से कोई QR दूसरे फ़ोन से दिखाइए, या “इस्तेमाल करें” दबाइए।'},
@@ -1061,9 +1100,9 @@ function onQr(text){
   if(Date.now()-lastBad>4000){lastBad=Date.now();uMsg('bad','shield',L(UT.realQr))}
 }
 function qrSvg(t){try{if(!window.qrcode)return `<div class="noqr">${I('qr')}</div>`;const q=window.qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag(4,2)}catch(e){return `<div class="noqr">${I('qr')}</div>`}}
-function loadDoc(k){stopCam();upd.doc=k;upd.step='choose';if(upd.field&&!DEMO_DOCS[k].edit.includes(upd.field))upd.field=null;renderUpdate();speak(UT.sayFound[lang](DEMO_DOCS[k].f.name))}
+function loadDoc(k){stopCam();upd.doc=k;upd.step='choose';if(upd.field&&!DEMO_DOCS[k].edit.includes(upd.field))upd.field=null;renderUpdate();speak(UT.sayFound[lang](DEMO_DOCS[k].f.name),'uFound')}
 function pickField(f){upd.field=f;upd.val='';upd.photo=null;upd.step='value';renderUpdate();
-  if(f==='photo'){speak(L(UT.sayPhoto));startCam('user')}else{speak(UT.sayText[lang](L(FL[f])));setTimeout(()=>{const i=document.getElementById('u-new');i&&i.focus()},50)}}
+  if(f==='photo'){speak(L(UT.sayPhoto),'uPhoto');startCam('user')}else{speak(UT.sayText[lang](L(FL[f])),'uText');setTimeout(()=>{const i=document.getElementById('u-new');i&&i.focus()},50)}}
 function capture(){
   const v=document.getElementById('uvid');if(!v||!camStream||!v.videoWidth)return;
   const c=document.createElement('canvas');const h=c.height=500,w=c.width=400;const vw=v.videoWidth,vh=v.videoHeight;
@@ -1076,15 +1115,15 @@ function toReview(){
   const d=DEMO_DOCS[upd.doc];
   if(upd.field==='photo'){if(!upd.photo)return;upd.old=d.newPhoto||PH_SVG}
   else{const i=document.getElementById('u-new');upd.val=(i?i.value:'').trim();if(!upd.val){i&&i.focus();return}upd.old=d.f[upd.field]}
-  upd.step='review';renderUpdate();speak(L(UT.sayReview));
+  upd.step='review';renderUpdate();speak(L(UT.sayReview),'uReview');
 }
 function submitUpd(){
   const d=DEMO_DOCS[upd.doc];
   upd.ref='DEMO-'+Math.random().toString(36).slice(2,8).toUpperCase();
   if(upd.field==='photo')d.newPhoto=upd.photo;else d.f[upd.field]=upd.val;
-  upd.step='done';renderUpdate();speak(L(UT.sayDone));
+  upd.step='done';renderUpdate();speak(L(UT.sayDone),'uDone');
 }
-function goUpdate(field,auto){demoRun=false;stopSpeaking();stopCam();updReset(field);upd.auto=!!auto;view='update';render();window.scrollTo(0,0);if(auto)speak(L(UT.sayScan))}
+function goUpdate(field,auto){demoRun=false;stopSpeaking();stopCam();updReset(field);upd.auto=!!auto;view='update';render();window.scrollTo(0,0);if(auto)speak(L(UT.sayScan),'uScan')}
 function heard(t){if(view==='update'){const i=document.getElementById('u-new');if(i)i.value=String(t||'').trim();return}userSays(t)}
 function idCard(k,hl){
   const d=DEMO_DOCS[k];
