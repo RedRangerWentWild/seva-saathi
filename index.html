@@ -6,7 +6,7 @@
 <title>Seva Saathi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
-<meta name="description" content="Seva Saathi: a bilingual helper for CSC certificates, NREGA wages and written complaints. Student prototype, not a government website.">
+<meta name="description" content="Seva Saathi: a bilingual helper for CSC certificates, NREGA wages, document updates and written complaints. Student prototype, not a government website.">
 <style>html{color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -262,6 +262,42 @@ body.assist .assist-note{display:flex}
 .foot h3{color:#fff;font-size:.95rem;margin-bottom:8px}
 .foot ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
 .foot .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:14px;font-size:.78rem}
+/* update details */
+.usteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.usteps li{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--muted);border-top:4px solid var(--line);padding-top:8px;min-width:0}
+.usteps li span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink);font-size:.75rem;flex:none}
+.usteps li.cur{color:var(--navy);border-color:var(--saffron)}.usteps li.cur span{background:var(--navy);color:#fff}
+.usteps li.done{color:var(--good);border-color:var(--good)}.usteps li.done span{background:var(--good);color:#fff}
+.usteps svg.i{width:14px;height:14px}
+.alert.demo{background:var(--t-yellow);border-color:var(--verify);color:#5C3D00}
+.cam{position:relative;background:#0B1730;border-radius:8px;overflow:hidden;aspect-ratio:4/3;width:100%}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam .frame{position:absolute;inset:15% 22%;border:3px solid var(--saffron);border-radius:10px;box-shadow:0 0 0 999px rgba(11,23,48,.45);display:none}
+.cam.on .frame{display:block}
+.cam .off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:#C9D3E6;font-weight:600}
+.cam .off svg.i{width:36px;height:36px}
+.cam.on .off{display:none}
+.cam.selfie{aspect-ratio:4/5}.cam.selfie video{transform:scaleX(-1)}
+.ddocs{display:grid;gap:10px}
+.dd{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px}
+.qrbox{width:104px;height:104px;flex:none;background:#fff;border:1px solid var(--line);border-radius:4px;padding:2px}
+.qrbox svg{width:100%;height:100%;display:block}
+.noqr{display:grid;place-items:center;height:100%;color:var(--muted)}
+.dd .btn{margin-top:6px}
+.idcard{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;border:1px solid #B8C1D1;border-top:5px solid var(--saffron);border-radius:10px;padding:14px;background:linear-gradient(180deg,#fff,#F5F8FD)}
+.idcard.nophoto{grid-template-columns:minmax(0,1fr)}
+.idcard .ph{width:96px;height:120px;border-radius:6px;object-fit:cover;border:1px solid var(--line)}
+.idcard .wm{position:absolute;right:12px;top:10px;font-weight:800;font-size:.8rem;letter-spacing:.1em;color:var(--warn);border:2px solid var(--warn);border-radius:4px;padding:0 6px;transform:rotate(6deg);opacity:.75}
+.idt{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--navy);padding-right:60px}
+table.kv.sm{font-size:.85rem;margin-top:6px}table.kv.sm th,table.kv.sm td{padding:5px 8px}
+table.kv tr.hl td{background:var(--t-green);font-weight:700}
+.phcmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
+.phcmp figure{margin:0;display:grid;gap:6px;text-align:center;font-weight:600;color:var(--muted)}
+.phcmp img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+table.kv.diff th{width:auto}table.kv.diff td.nw{background:var(--t-green);font-weight:700}
+.thumb{width:64px;height:80px;object-fit:cover;border-radius:4px;display:block}
+.mic.sm{width:44px;height:44px;flex:none}.mic.sm svg{width:22px;height:22px}
+@media (max-width:560px){.usteps li{font-size:.72rem;gap:4px}.idcard{grid-template-columns:72px minmax(0,1fr)}.idcard .ph{width:72px;height:90px}}
 </style>
 
 <a class="skip" href="#app">Skip to main content</a>
@@ -289,6 +325,8 @@ body.assist .assist-note{display:flex}
 <main class="wrap" id="app"></main>
 <footer class="foot"><div class="wrap" id="foot"></div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 (function(){
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -586,6 +624,10 @@ const KW={
  human:['person','human','helpline','officer','someone','अधिकारी','इंसान','हेल्पलाइन','आदमी','call','कॉल'],
  greet:['hello','hi ','namaste','नमस्ते','help','मदद','हेलो']
 };
+KW.update=['change','update','correct','badal','बदल','सुधार','अपडेट','चेंज','करेक्शन'];
+SAY.upd={en:'Sure, I can help you change your details. Show the QR code on your document to the camera, and I will read your record. This is a demo that works with sample documents only.',hi:'ज़रूर, मैं आपका विवरण बदलने में मदद करूँगा। अपने डॉक्यूमेंट का QR कोड कैमरे को दिखाइए, मैं आपका रिकॉर्ड पढ़ लूँगा। यह डेमो है, सिर्फ़ नमूना डॉक्यूमेंट्स के साथ चलता है।'};
+SUG.upd=['qr',{en:'Change Aadhaar photo',hi:'आधार फ़ोटो बदलें'}];
+SUGSAY.upd={en:'I want to change the photo in my Aadhaar',hi:'मुझे आधार कार्ड में फ़ोटो बदलवानी है'};
 const NUMW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,fifteen:15,twenty:20,'twenty five':25,thirty:30,forty:40,
  'एक':1,'दो':2,'तीन':3,'चार':4,'पाँच':5,'पांच':5,'छह':6,'सात':7,'आठ':8,'नौ':9,'दस':10,'बारह':12,'पंद्रह':15,'बीस':20,'पच्चीस':25,'तीस':30,'चालीस':40,'महीना':30,'महीने':30,'month':30};
 let convo=[], vctx={}, vChips=[];
@@ -594,9 +636,9 @@ let tts=null, dict=null, ttsBlocked=false, dictBuf='', rec=null;
 const toAscii=s=>s.replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d));
 function has(t,list){return list.some(k=>t.includes(k))}
 function parseNum(t){const m=toAscii(t).match(/\d+/);if(m)return +m[0];let best=null,len=0;for(const[k,v] of Object.entries(NUMW)){if(t.includes(k)&&k.length>len){best=v;len=k.length}}return best}
-function vReset(){convo=[{who:'agent',text:L(SAY.greet)}];vctx={pending:null,offer:null,svc:null,misses:0,place:'',what:'',paid:''};vChips=['wage','thumb','cert','complaint']}
+function vReset(){convo=[{who:'agent',text:L(SAY.greet)}];vctx={pending:null,offer:null,svc:null,misses:0,place:'',what:'',paid:''};vChips=['upd','wage','thumb','cert','complaint']}
 function reply(text,chips,opts={}){
-  convo.push({who:'agent',text,warn:!!opts.warn,form:!!opts.form});vChips=chips||[];
+  convo.push({who:'agent',text,warn:!!opts.warn,form:!!opts.form,upd:!!opts.upd});vChips=chips||[];
   if(view==='voice')renderVoice();
   return speak(text);
 }
@@ -618,6 +660,13 @@ function route(raw){
   if(vctx.offer&&has(t,KW.yes)&&!has(t,KW.no)){vctx.offer=null;return startComplaint()}
   if(vctx.offer&&has(t,KW.no)){vctx.offer=null;return reply(L(SAY.no),['wage','cert','human'])}
   if(has(t,KW.thanks))return reply(L(SAY.thanks),[]);
+  if(has(t,KW.update)){
+    const f=has(t,['photo','फ़ोटो','फोटो','picture','तस्वीर'])?'photo':has(t,['address','पता','पते'])?'address':has(t,['birth','dob','जन्म'])?'dob':has(t,['mobile','मोबाइल','phone','फ़ोन','फोन'])?'mobile':has(t,['name','नाम'])?'name':null;
+    vctx.misses=0;vctx.updField=f;
+    const p=reply(L(SAY.upd),['complaint'],{upd:true});
+    Promise.all([p,new Promise(r=>setTimeout(r,1800))]).then(()=>{if(view==='voice'&&!demoRun)goUpdate(f,true)});
+    return p;
+  }
   if(has(t,KW.complaint))return startComplaint();
   if(has(t,KW.rejected)){vctx.svc='nrega';vctx.misses=0;return reply(L(SAY.rejected),['complaint','human'])}
   if(has(t,KW.thumb)){vctx.svc='nrega';vctx.misses=0;return reply(L(SAY.thumb),['human','complaint','wage'])}
@@ -673,7 +722,7 @@ function browserListen(){
     rec.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)finalText+=r[0].transcript;else interim+=r[0].transcript}
       const p=document.getElementById('partial');if(p)p.textContent=(finalText+' '+interim).trim()};
     rec.onerror=ev=>{micMsg=ev.error==='not-allowed'||ev.error==='service-not-allowed'?L(VO.micDenied):''};
-    rec.onend=()=>{rec=null;vState='idle';const p=document.getElementById('partial');if(p)p.textContent='';vRefreshState();if(finalText.trim())userSays(finalText.trim())};
+    rec.onend=()=>{rec=null;vState='idle';const p=document.getElementById('partial');if(p)p.textContent='';vRefreshState();if(finalText.trim())heard(finalText.trim())};
     rec.start();return true;
   }catch(e){rec=null;return false}
 }
@@ -693,7 +742,7 @@ function hookDictation(d){
   d.onFinal(({text})=>{dictBuf+=text;const p=document.getElementById('partial');if(p)p.textContent=dictBuf.trim()});
   d.onState(({state})=>{
     vState=(state==='listening'||state==='starting')?'listening':(vState==='speaking'?'speaking':'idle');vRefreshState();
-    if(state==='idle'){const said=dictBuf.trim();dictBuf='';const p=document.getElementById('partial');if(p)p.textContent='';if(said)userSays(said)}
+    if(state==='idle'){const said=dictBuf.trim();dictBuf='';const p=document.getElementById('partial');if(p)p.textContent='';if(said)heard(said)}
   });
 }
 function hookTts(t){tts=t;t.onState(({state})=>{vState=(state==='speaking'||state==='starting')?'speaking':(vState==='listening'?'listening':'idle');vRefreshState()})}
@@ -727,7 +776,7 @@ function renderVoice(){
   </section>
   <section class="card chat">
     <div class="chathead">${AV()}<div><b>Saathi</b><div class="fine" style="color:#C9D3E6">${L(U2.assistantSub)}</div></div><span class="dot" title="${esc(L(U2.online))}"></span></div>
-    <div class="convo" id="convo" aria-live="polite">${convo.map(m=>`<div class="msg ${m.who}${m.warn?' warn':''}">${m.who==='agent'?AV():''}<div class="tx">${esc(m.text)}${m.form?`<div class="act"><button class="btn sm" type="button" data-openform="1">${I('pen')}${L(VO.openForm)}</button></div>`:''}</div></div>`).join('')}</div>
+    <div class="convo" id="convo" aria-live="polite">${convo.map(m=>`<div class="msg ${m.who}${m.warn?' warn':''}">${m.who==='agent'?AV():''}<div class="tx">${esc(m.text)}${m.form?`<div class="act"><button class="btn sm" type="button" data-openform="1">${I('pen')}${L(VO.openForm)}</button></div>`:''}${m.upd?`<div class="act"><button class="btn sm" type="button" data-act="update">${I('camera')}${L(UT.startCam)}</button></div>`:''}</div></div>`).join('')}</div>
     <div class="chatfoot">
       ${vChips.length?`<div class="sugg">${vChips.map(k=>`<button class="chip" type="button" data-say="${k}">${I(SUG[k][0])}${esc(L(SUG[k][1]))}</button>`).join('')}</div>`:''}
       <form class="typebar" id="vform"><input type="text" id="vtext" placeholder="${esc(L(VO.typeHere))}" autocomplete="off" aria-label="${esc(L(VO.typeHere))}"><button class="btn" type="submit" aria-label="Send">${I('send')}</button></form>
@@ -746,7 +795,7 @@ function chrome(){
   const ab=document.getElementById('assist-btn');ab.innerHTML=I('heart')+L(UI.assist);ab.setAttribute('aria-pressed',assist);
   document.body.classList.toggle('assist',assist);
   const cur=view==='svc'?svcId:view;
-  document.getElementById('nav').innerHTML=[['home','home',U2.home],['csc','doc',SERVICES.csc.tag],['nrega','cash',SERVICES.nrega.tag],['voice','headset',U2.voice]]
+  document.getElementById('nav').innerHTML=[['home','home',U2.home],['csc','doc',SERVICES.csc.tag],['nrega','cash',SERVICES.nrega.tag],['update','qr',UT.nav],['voice','headset',U2.voice]]
     .map(([k,ic,t])=>`<button class="nv" type="button" data-nav="${k}" ${cur===k?'aria-current="page"':''}>${I(ic)}${L(t)}</button>`).join('');
   document.getElementById('foot').innerHTML=`<div><h3>${L(U2.fAbout)}</h3><p>${L(U2.fAboutT)}</p></div>
    <div><h3>${L(U2.fHelp)}</h3><ul><li>CPGRAMS: pgportal.gov.in</li><li>CSC helpline: 1800-121-3468 ${VER()}</li><li>${lang==='hi'?'साइबर धोखाधड़ी':'Cyber fraud'}: 1930</li><li>RBI: cms.rbi.org.in</li></ul></div>
@@ -756,6 +805,7 @@ function chrome(){
 function render(){
   chrome();
   if(view==='voice'){renderVoice();return}
+  if(view==='update'){renderUpdate();return}
   if(view==='home'){renderHome();return}
   const s=SERVICES[svcId];
   const tabs=[['before','check',UI.tBefore],['wrong','warn',UI.tWrong],['record','mega',UI.tRecord]];
@@ -767,7 +817,7 @@ function render(){
   ${body}`;
 }
 function renderHome(){
-  const q=['wage','thumb','over','complaint'];
+  const q=['upd','wage','thumb','over','complaint'];
   app.innerHTML=`<section class="banner">
     <h1>${L(U2.bannerH)}</h1><p>${L(U2.bannerP)}</p>
     <form class="ask" id="homeask" role="search"><span class="ic">${I('search')}</span><input type="text" id="askq" placeholder="${esc(L(U2.askPh))}" aria-label="${esc(L(U2.askPh))}"><button type="submit" aria-label="${esc(L(U2.ask))}">${I('headset')}<span class="lbl">${L(U2.ask)}</span></button></form>
@@ -783,6 +833,7 @@ function renderHome(){
     <div class="svcgrid">
       <button class="svc" type="button" data-svc="csc"><span class="icb">${I('doc')}</span><b>${L(SERVICES.csc.name)}</b><span>${L(U2.cscD)}</span><span class="lnk">${L(U2.view)} ${I('arrow')}</span></button>
       <button class="svc" type="button" data-svc="nrega"><span class="icb">${I('cash')}</span><b>${L(SERVICES.nrega.tag)}</b><span>${L(U2.nregaD)}</span><span class="lnk">${L(U2.view)} ${I('arrow')}</span></button>
+      <button class="svc" type="button" data-act="update"><span class="icb">${I('qr')}</span><b>${L(UT.nav)}</b><span>${L(UT.desc)}</span><span class="lnk">${L(U2.view)} ${I('arrow')}</span></button>
       <button class="svc" type="button" data-act="voice"><span class="icb">${I('headset')}</span><b>${L(U2.talk)}</b><span>${L(U2.voiceD)}</span><span class="lnk">${L(U2.view)} ${I('arrow')}</span></button>
     </div>
   </section>
@@ -914,15 +965,213 @@ function buildLetter(s,f){
   return `To,\nThe concerned officer\n\nSubject: ${L(s.name)} — ${L(it.label)}\n\nSir/Madam,\n\nOn ${f.date}, at ${f.place||'[place]'}, I faced this problem: ${L(it.label)}.${f.paid?`\nI was asked to pay ₹${f.paid}.`:''}${f.detail?`\n\n${f.detail}`:''}\n\nPlease look into this and tell me in writing what action is taken. Please give me a dated acknowledgement or reference number.\n\nName: ____________\nVillage / Ward: ____________\nDate: ${today()}\nSignature / thumb impression: ____________`;
 }
 
+/* ---------- Update details (demo: QR scan + camera) ---------- */
+P.camera='M3 7h4l2-3h6l2 3h4v13H3zM12 10a4 4 0 1 1 0 8 4 4 0 0 1 0-8z';
+P.qr='M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2zM16 16h2v2h-2z';
+P.user='M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21c0-4 4-6 8-6s8 2 8 6';
+P.edit='M4 20l4-1 11-11-3-3L5 16zM14 6l3 3';
+const PH_SVG='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 120"><rect width="96" height="120" fill="#E5EAF2"/><circle cx="48" cy="46" r="20" fill="#9AA8BF"/><path d="M12 120c2-26 18-38 36-38s34 12 36 38z" fill="#9AA8BF"/></svg>');
+const FL={photo:{en:'Photo',hi:'फ़ोटो',ic:'camera'},name:{en:'Name',hi:'नाम',ic:'user'},dob:{en:'Date of birth',hi:'जन्म तिथि',ic:'cal'},gender:{en:'Gender',hi:'लिंग',ic:'user'},address:{en:'Address',hi:'पता',ic:'home'},mobile:{en:'Mobile',hi:'मोबाइल',ic:'phone'},father:{en:'Father’s name',hi:'पिता का नाम',ic:'user'},income:{en:'Annual income',hi:'वार्षिक आय',ic:'rupee'},caste:{en:'Caste',hi:'जाति',ic:'doc'}};
+const DEMO_DOCS={
+ aad:{type:{en:'Aadhaar (demo)',hi:'आधार (डेमो)'},no:'XXXX XXXX 4821',f:{name:'Asha Devi',dob:'12-03-1988',gender:'Female / महिला',address:'Village Manika, Latehar, Jharkhand 829208',mobile:'XXXXXX7310'},edit:['photo','name','address','dob','mobile'],photo:true},
+ inc:{type:{en:'Income certificate (demo)',hi:'आय प्रमाण-पत्र (डेमो)'},no:'DEMO/INC/2026/0457',f:{name:'Ramesh Kumar',father:'Suresh Kumar',address:'Ward 4, Ranchi, Jharkhand',income:'₹72,000'},edit:['name','father','address','income']},
+ cas:{type:{en:'Caste certificate (demo)',hi:'जाति प्रमाण-पत्र (डेमो)'},no:'DEMO/CST/2025/1189',f:{name:'Sunita Oraon',father:'Birsa Oraon',caste:'Oraon (ST)',address:'Bero, Ranchi, Jharkhand'},edit:['name','father','address']}
+};
+const REAL={
+ aad_photo:{en:'A photo change is a biometric update: visit an Aadhaar enrolment centre / Aadhaar Seva Kendra in person. It cannot be done online. Fee about ₹100.',hi:'फ़ोटो बदलना बायोमेट्रिक अपडेट है: आधार नामांकन केंद्र / आधार सेवा केंद्र पर ख़ुद जाना होगा। यह ऑनलाइन नहीं होता। फ़ीस लगभग ₹100।'},
+ aad_address:{en:'Address can be updated online on the myAadhaar portal with a proof of address, or at an enrolment centre.',hi:'पता myAadhaar पोर्टल पर पते के प्रमाण के साथ ऑनलाइन, या नामांकन केंद्र पर बदला जा सकता है।'},
+ aad_mobile:{en:'Mobile number is updated at an Aadhaar enrolment centre. No document is needed.',hi:'मोबाइल नंबर आधार नामांकन केंद्र पर बदलता है। कोई डॉक्यूमेंट नहीं चाहिए।'},
+ aad_other:{en:'Name and date of birth are updated at an Aadhaar enrolment centre with a supporting document. Fee about ₹50. There is a limit on how many times they can be changed.',hi:'नाम और जन्म तिथि आधार नामांकन केंद्र पर सहायक डॉक्यूमेंट के साथ बदलते हैं। फ़ीस लगभग ₹50। कितनी बार बदल सकते हैं, इसकी सीमा है।'},
+ cert:{en:'Apply for a correction at the tehsil office or on your state e-District portal, with proof (for a name change: an affidavit or gazette notification).',hi:'तहसील कार्यालय या राज्य ई-डिस्ट्रिक्ट पोर्टल पर सुधार के लिए आवेदन करें, प्रमाण के साथ (नाम बदलने पर: शपथ-पत्र या गज़ट अधिसूचना)।'}
+};
+const UT={
+ nav:{en:'Update details',hi:'विवरण बदलें'},
+ desc:{en:'Scan your document’s QR, choose what to change, confirm',hi:'डॉक्यूमेंट का QR स्कैन करें, क्या बदलना है चुनें, पुष्टि करें'},
+ s1:{en:'Scan',hi:'स्कैन'},s2:{en:'Choose',hi:'चुनें'},s3:{en:'New details',hi:'नया विवरण'},s4:{en:'Done',hi:'पूरा'},
+ demoOnly:{en:'Demo with sample documents only. Real Aadhaar or certificate QR codes are not read, and no government record is changed.',hi:'सिर्फ़ नमूना डॉक्यूमेंट्स वाला डेमो। असली आधार या प्रमाण-पत्र के QR नहीं पढ़े जाते, और कोई सरकारी रिकॉर्ड नहीं बदलता।'},
+ scanH:{en:'Show the QR code to the camera',hi:'QR कोड कैमरे को दिखाइए'},
+ startCam:{en:'Open camera',hi:'कैमरा खोलें'},
+ stopCam:{en:'Stop camera',hi:'कैमरा बंद करें'},
+ camOff:{en:'Camera is off',hi:'कैमरा बंद है'},
+ camNo:{en:'Camera is not available here. Use a sample document instead.',hi:'यहाँ कैमरा उपलब्ध नहीं है। नमूना डॉक्यूमेंट इस्तेमाल करें।'},
+ scanning:{en:'Looking for a QR code…',hi:'QR कोड ढूँढ रहा हूँ…'},
+ realQr:{en:'This QR is not a sample document. It was not read or saved. Use a sample document for the demo.',hi:'यह QR नमूना डॉक्यूमेंट का नहीं है। इसे पढ़ा या सेव नहीं किया गया। डेमो के लिए नमूना डॉक्यूमेंट इस्तेमाल करें।'},
+ samples:{en:'Sample documents',hi:'नमूना डॉक्यूमेंट'},
+ samplesP:{en:'Show one of these QR codes from another phone, or tap “Use”.',hi:'इनमें से कोई QR दूसरे फ़ोन से दिखाइए, या “इस्तेमाल करें” दबाइए।'},
+ use:{en:'Use',hi:'इस्तेमाल करें'},
+ found:{en:'Record found',hi:'रिकॉर्ड मिला'},
+ whatChange:{en:'What do you want to change?',hi:'आपको क्या बदलवाना है?'},
+ youAsked:{en:'You asked to change',hi:'आपने बदलने को कहा'},
+ cont:{en:'Continue',hi:'आगे बढ़ें'},
+ takePhoto:{en:'Take photo',hi:'फ़ोटो लें'},
+ retake:{en:'Retake',hi:'दोबारा लें'},
+ current:{en:'Current',hi:'अभी'},
+ newv:{en:'New',hi:'नया'},
+ newPh:{en:'Type, or tap the mic and speak',hi:'लिखें, या माइक दबाकर बोलें'},
+ review:{en:'Check and submit',hi:'जाँचें और जमा करें'},
+ field:{en:'Detail',hi:'विवरण'},
+ realH:{en:'For the real change',hi:'असली बदलाव के लिए'},
+ submit:{en:'Submit (demo)',hi:'जमा करें (डेमो)'},
+ back:{en:'Back',hi:'वापस'},
+ doneH:{en:'Update recorded (demo)',hi:'अपडेट दर्ज हुआ (डेमो)'},
+ doneP:{en:'No real record was changed. The photo and details stay in this browser tab and are cleared when you close it. Scan the same sample again to see the updated record.',hi:'कोई असली रिकॉर्ड नहीं बदला। फ़ोटो और विवरण इसी ब्राउज़र टैब में रहते हैं और टैब बंद करने पर मिट जाते हैं। अपडेट देखने के लिए वही नमूना दोबारा स्कैन करें।'},
+ refno:{en:'Demo reference',hi:'डेमो रेफ़रेंस'},
+ again:{en:'Start again',hi:'फिर से शुरू करें'},
+ sayScan:{en:'Hold the QR code on your document in front of the camera.',hi:'अपने डॉक्यूमेंट का QR कोड कैमरे के सामने रखिए।'},
+ sayFound:{en:n=>`I found the record for ${n}. What would you like to change?`,hi:n=>`${n} जी, आपका रिकॉर्ड मिल गया। आपको क्या बदलवाना है?`},
+ sayPhoto:{en:'Look at the camera, then press Take photo.',hi:'कैमरे की तरफ़ देखिए, फिर फ़ोटो लें बटन दबाइए।'},
+ sayText:{en:f=>`Please tell me the new ${f.toLowerCase()}.`,hi:f=>`अब ${f==='जन्म तिथि'?'नई':'नया'} ${f} बताइए।`},
+ sayReview:{en:'Please check the details. If they are correct, press Submit.',hi:'एक बार विवरण जाँच लीजिए। सही है तो जमा करें दबाइए।'},
+ sayDone:{en:'Your update is recorded. This is a demo. The screen shows how to make the real change.',hi:'आपका अपडेट दर्ज हो गया। यह डेमो है। असली बदलाव का तरीका स्क्रीन पर दिया है।'}
+};
+let upd={step:'scan',doc:null,field:null,val:'',photo:null,ref:null,old:null,auto:false}, camStream=null, scanTimer=null, lastBad=0;
+let detector=null;try{if('BarcodeDetector' in window)detector=new window.BarcodeDetector({formats:['qr_code']})}catch(e){detector=null}
+function updReset(field){upd={step:'scan',doc:null,field:field||null,val:'',photo:null,ref:null,old:null,auto:false}}
+function stopCam(){if(scanTimer){clearTimeout(scanTimer);scanTimer=null}if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}const c=document.getElementById('ucam');c&&c.classList.remove('on')}
+function uMsg(cls,ic,text){const m=document.getElementById('umsg');if(!m)return;m.className='alert '+cls;m.innerHTML=I(ic)+'<span></span>';m.lastChild.textContent=text}
+async function startCam(mode){
+  stopCam();
+  const v=document.getElementById('uvid');if(!v)return false;
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no camera');
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:mode,width:{ideal:1280}},audio:false});
+    v.srcObject=camStream;await v.play();document.getElementById('ucam').classList.add('on');return true;
+  }catch(e){camStream=null;uMsg('bad','warn',L(UT.camNo));return false}
+}
+function scanLoop(){
+  const tick=async()=>{
+    const v=document.getElementById('uvid');
+    if(!camStream||!v||view!=='update'||upd.step!=='scan')return;
+    let text=null;
+    try{
+      if(v.readyState>=2&&v.videoWidth){
+        if(detector){const r=await detector.detect(v);if(r&&r[0])text=r[0].rawValue}
+        else if(window.jsQR){const c=document.createElement('canvas');const w=c.width=Math.min(640,v.videoWidth),h=c.height=Math.round(w*v.videoHeight/v.videoWidth);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0,w,h);const r=window.jsQR(x.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});if(r)text=r.data}
+      }
+    }catch(e){}
+    if(text){onQr(text);if(upd.step!=='scan')return}
+    scanTimer=setTimeout(tick,180);
+  };
+  tick();
+}
+function onQr(text){
+  const m=/^SEVA-DEMO:(\w+)$/.exec(String(text).trim());
+  if(m&&DEMO_DOCS[m[1]]){loadDoc(m[1]);return}
+  /* Not a sample: never parse, show or keep its contents. */
+  if(Date.now()-lastBad>4000){lastBad=Date.now();uMsg('bad','shield',L(UT.realQr))}
+}
+function qrSvg(t){try{if(!window.qrcode)return `<div class="noqr">${I('qr')}</div>`;const q=window.qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag(4,2)}catch(e){return `<div class="noqr">${I('qr')}</div>`}}
+function loadDoc(k){stopCam();upd.doc=k;upd.step='choose';if(upd.field&&!DEMO_DOCS[k].edit.includes(upd.field))upd.field=null;renderUpdate();speak(UT.sayFound[lang](DEMO_DOCS[k].f.name))}
+function pickField(f){upd.field=f;upd.val='';upd.photo=null;upd.step='value';renderUpdate();
+  if(f==='photo'){speak(L(UT.sayPhoto));startCam('user')}else{speak(UT.sayText[lang](L(FL[f])));setTimeout(()=>{const i=document.getElementById('u-new');i&&i.focus()},50)}}
+function capture(){
+  const v=document.getElementById('uvid');if(!v||!camStream||!v.videoWidth)return;
+  const c=document.createElement('canvas');const h=c.height=500,w=c.width=400;const vw=v.videoWidth,vh=v.videoHeight;
+  let sw=vw,sh=vw*1.25;if(sh>vh){sh=vh;sw=vh*0.8}
+  const x=c.getContext('2d');x.translate(w,0);x.scale(-1,1);x.drawImage(v,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,w,h);
+  upd.photo=c.toDataURL('image/jpeg',0.85);stopCam();renderUpdate();
+}
+function realKey(){if(upd.doc!=='aad')return 'cert';return upd.field==='photo'?'aad_photo':upd.field==='address'?'aad_address':upd.field==='mobile'?'aad_mobile':'aad_other'}
+function toReview(){
+  const d=DEMO_DOCS[upd.doc];
+  if(upd.field==='photo'){if(!upd.photo)return;upd.old=d.newPhoto||PH_SVG}
+  else{const i=document.getElementById('u-new');upd.val=(i?i.value:'').trim();if(!upd.val){i&&i.focus();return}upd.old=d.f[upd.field]}
+  upd.step='review';renderUpdate();speak(L(UT.sayReview));
+}
+function submitUpd(){
+  const d=DEMO_DOCS[upd.doc];
+  upd.ref='DEMO-'+Math.random().toString(36).slice(2,8).toUpperCase();
+  if(upd.field==='photo')d.newPhoto=upd.photo;else d.f[upd.field]=upd.val;
+  upd.step='done';renderUpdate();speak(L(UT.sayDone));
+}
+function goUpdate(field,auto){demoRun=false;stopSpeaking();stopCam();updReset(field);upd.auto=!!auto;view='update';render();window.scrollTo(0,0);if(auto)speak(L(UT.sayScan))}
+function heard(t){if(view==='update'){const i=document.getElementById('u-new');if(i)i.value=String(t||'').trim();return}userSays(t)}
+function idCard(k,hl){
+  const d=DEMO_DOCS[k];
+  return `<div class="idcard ${d.photo?'':'nophoto'}"><span class="wm">DEMO</span>${d.photo?`<img class="ph" alt="" src="${d.newPhoto||PH_SVG}">`:''}
+  <div style="min-width:0"><div class="idt">${I('doc')}${L(d.type)}</div><div class="fine">${esc(d.no)}</div>
+  <table class="kv sm"><tbody>${Object.entries(d.f).map(([f,v])=>`<tr${hl===f?' class="hl"':''}><th scope="row">${L(FL[f])}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function renderUpdate(){
+  const steps=[UT.s1,UT.s2,UT.s3,UT.s4];const idx={scan:0,choose:1,value:2,review:2,done:3}[upd.step];
+  const d=upd.doc?DEMO_DOCS[upd.doc]:null;
+  let body='';
+  if(upd.step==='scan'){
+    body=`<div class="two">
+     <section class="card"><div class="ch">${I('qr')}<h2>${L(UT.scanH)}</h2></div>
+      <div class="cam" id="ucam"><video id="uvid" playsinline muted></video><div class="frame"></div><div class="off">${I('camera')}<span>${L(UT.camOff)}</span></div></div>
+      <div id="umsg" class="alert info" aria-live="polite">${I('info')}<span>${L(UT.sayScan)}</span></div>
+      <div class="btns"><button class="btn" type="button" id="ustart">${I('camera')}${L(UT.startCam)}</button><button class="btn out" type="button" id="ustop">${L(UT.stopCam)}</button></div>
+     </section>
+     <section class="card"><div class="ch">${I('doc')}<h2>${L(UT.samples)}</h2></div><p class="fine">${L(UT.samplesP)}</p>
+      <div class="ddocs">${Object.entries(DEMO_DOCS).map(([k,x])=>`<div class="dd"><div class="qrbox">${qrSvg('SEVA-DEMO:'+k)}</div><div style="min-width:0;display:grid;gap:2px;justify-items:start"><b>${L(x.type)}</b><span class="fine">${esc(x.f.name)}</span><button class="btn out sm" type="button" data-udoc="${k}">${L(UT.use)}</button></div></div>`).join('')}</div>
+     </section></div>`;
+  }else if(upd.step==='choose'){
+    body=`<div class="two"><section class="card"><div class="ch">${I('check')}<h2>${L(UT.found)}</h2></div>${idCard(upd.doc)}</section>
+    <section class="card"><div class="ch">${I('edit')}<h2>${L(UT.whatChange)}</h2></div>
+    ${upd.field?`<div class="alert info">${I('info')}<span>${L(UT.youAsked)}: <b>${L(FL[upd.field])}</b></span></div>`:''}
+    <div class="issues">${d.edit.map(f=>`<button class="iss" type="button" data-ufield="${f}" aria-pressed="${upd.field===f}"><span class="icb">${I(FL[f].ic)}</span>${L(FL[f])}<span class="rad"></span></button>`).join('')}</div>
+    ${upd.field?`<button class="btn" type="button" data-ufield="${upd.field}">${L(UT.cont)} ${I('arrow')}</button>`:''}
+    </section></div>`;
+  }else if(upd.step==='value'&&upd.field==='photo'){
+    body=`<section class="card"><div class="ch">${I('camera')}<h2>${L(FL.photo)}</h2></div>
+    <div class="phcmp"><figure><img src="${d.newPhoto||PH_SVG}" alt=""><figcaption>${L(UT.current)}</figcaption></figure>
+    <figure>${upd.photo?`<img src="${upd.photo}" alt="">`:`<div class="cam selfie" id="ucam"><video id="uvid" playsinline muted></video><div class="off">${I('camera')}<span>${L(UT.camOff)}</span></div></div>`}<figcaption>${L(UT.newv)}</figcaption></figure></div>
+    <div id="umsg" aria-live="polite"></div>
+    <div class="btns"><button class="btn out" type="button" id="uback">${L(UT.back)}</button>${upd.photo?`<button class="btn out" type="button" id="uretake">${I('refresh')}${L(UT.retake)}</button><button class="btn" type="button" id="unext">${L(UT.cont)} ${I('arrow')}</button>`:`<button class="btn saf" type="button" id="ucap">${I('camera')}${L(UT.takePhoto)}</button>`}</div></section>`;
+  }else if(upd.step==='value'){
+    const f=upd.field;
+    body=`<section class="card"><div class="ch">${I(FL[f].ic)}<h2>${L(FL[f])}</h2></div>
+    <div class="tblwrap"><table class="kv"><tbody><tr><th scope="row">${L(UT.current)}</th><td>${esc(d.f[f])}</td></tr></tbody></table></div>
+    <label for="u-new">${L(UT.newv)}: ${L(FL[f])}</label>
+    <div class="typebar"><input type="text" id="u-new" value="${esc(upd.val)}" placeholder="${esc(L(UT.newPh))}"><button class="mic sm" type="button" id="umic" aria-label="${esc(L(VO.tapSpeak))}">${MIC}</button></div>
+    <div class="partial" id="partial"></div>
+    <div class="btns"><button class="btn out" type="button" id="uback">${L(UT.back)}</button><button class="btn" type="button" id="unext">${L(UT.cont)} ${I('arrow')}</button></div></section>`;
+  }else if(upd.step==='review'){
+    const ph=upd.field==='photo';
+    body=`<section class="card"><div class="ch">${I('check')}<h2>${L(UT.review)}</h2></div>
+    <div class="tblwrap"><table class="kv diff"><thead><tr><th>${L(UT.field)}</th><th>${L(UT.current)}</th><th>${L(UT.newv)}</th></tr></thead>
+    <tbody><tr><td>${L(FL[upd.field])}</td><td>${ph?`<img class="thumb" src="${upd.old}" alt="">`:esc(upd.old)}</td><td class="nw">${ph?`<img class="thumb" src="${upd.photo}" alt="">`:esc(upd.val)}</td></tr></tbody></table></div>
+    <div class="alert info">${I('info')}<span><b>${L(UT.realH)}</b>${L(REAL[realKey()])} ${VER()}</span></div>
+    <div class="btns"><button class="btn out" type="button" id="uback">${L(UT.back)}</button><button class="btn" type="button" id="usubmit">${I('send')}${L(UT.submit)}</button></div></section>`;
+  }else{
+    body=`<div class="alert ok">${I('check')}<span><b>${L(UT.doneH)}</b>${L(UT.refno)}: ${esc(upd.ref)}</span></div>
+    <div class="two"><section class="card"><div class="ch">${I('doc')}<h2>${L(d.type)}</h2></div>${idCard(upd.doc,upd.field)}</section>
+    <section class="card"><div class="ch">${I('info')}<h2>${L(UT.realH)}</h2></div><p>${L(REAL[realKey()])} ${VER()}</p><p class="fine">${L(UT.doneP)}</p>
+    <button class="btn" type="button" id="uagain">${I('refresh')}${L(UT.again)}</button></section></div>`;
+  }
+  app.innerHTML=`${crumbs([L(UT.nav)])}
+  <div class="phead"><span class="icb b-peach">${I('qr')}</span><div><h1>${L(UT.nav)}</h1><p class="muted">${L(UT.desc)}</p></div></div>
+  <ol class="usteps">${steps.map((s,i)=>`<li class="${i<idx?'done':i===idx?'cur':''}"><span>${i<idx?I('check'):i+1}</span>${L(s)}</li>`).join('')}</ol>
+  <div class="alert demo">${I('shield')}<span>${L(UT.demoOnly)}</span></div>
+  ${body}`;
+  if(upd.step==='scan'&&upd.auto){upd.auto=false;startCam('environment').then(ok=>{if(ok){uMsg('info','search',L(UT.scanning));scanLoop()}})}
+}
+
 /* ---------- events ---------- */
-function go(v,s){demoRun=false;stopSpeaking();view=v;if(s){svcId=s;tab='before';issue=null}if(v==='voice'&&!convo.length)vReset();render();window.scrollTo(0,0)}
+function go(v,s){demoRun=false;stopSpeaking();stopCam();view=v;if(s){svcId=s;tab='before';issue=null}if(v==='voice'&&!convo.length)vReset();render();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.nav){const k=b.dataset.nav;k==='csc'||k==='nrega'?go('svc',k):go(k);return}
+  if(b.dataset.nav){const k=b.dataset.nav;k==='csc'||k==='nrega'?go('svc',k):k==='update'?goUpdate(null,false):go(k);return}
+  if(b.dataset.act==='update'){goUpdate(view==='voice'?(vctx.updField||null):null,view==='voice');return}
   if(b.dataset.act==='voice'){go('voice');return}
   if(b.dataset.act==='home'){go('home');return}
   if(b.dataset.svc){go('svc',b.dataset.svc);return}
   if(b.dataset.ask){go('voice');userSays(L(SUGSAY[b.dataset.ask]));return}
+  if(view==='update'){
+    if(b.id==='ustart'){startCam('environment').then(ok=>{if(ok){uMsg('info','search',L(UT.scanning));scanLoop()}});return}
+    if(b.id==='ustop'){stopCam();return}
+    if(b.dataset.udoc){loadDoc(b.dataset.udoc);return}
+    if(b.dataset.ufield){pickField(b.dataset.ufield);return}
+    if(b.id==='ucap'){capture();return}
+    if(b.id==='uretake'){upd.photo=null;renderUpdate();startCam('user');return}
+    if(b.id==='unext'){toReview();return}
+    if(b.id==='uback'){stopCam();upd.step=upd.step==='review'?'value':'choose';renderUpdate();if(upd.step==='value'&&upd.field==='photo'&&!upd.photo)startCam('user');return}
+    if(b.id==='usubmit'){submitUpd();return}
+    if(b.id==='uagain'){stopCam();updReset();renderUpdate();return}
+    if(b.id==='umic'){micClick();return}
+    return;
+  }
   if(view==='voice'){
     if(b.id==='mic'){micClick();return}
     if(b.dataset.say){demoRun=false;userSays(L(SUGSAY[b.dataset.say]||SUG[b.dataset.say][1]));return}
@@ -965,6 +1214,7 @@ document.getElementById('fs-dn').onclick=()=>{fs=Math.max(14,fs-1);store.set('ss
 document.getElementById('fs-0').onclick=()=>{fs=16;store.set('ss_fs',fs);applyFs()};
 document.getElementById('fs-up').onclick=()=>{fs=Math.min(20,fs+1);store.set('ss_fs',fs);applyFs()};
 document.getElementById('home-btn').onclick=()=>go('home');
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='u-new'){e.preventDefault();toReview()}});
 document.getElementById('lang-btn').onclick=()=>{lang=lang==='en'?'hi':'en';store.set('ss_lang',lang);if(convo.length){demoRun=false;stopSpeaking();vReset()}render()};
 document.getElementById('assist-btn').onclick=()=>{assist=!assist;store.set('ss_assist',assist);applyFs();render()};
 applyFs();
