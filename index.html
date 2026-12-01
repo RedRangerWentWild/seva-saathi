@@ -5,149 +5,211 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Seva Saathi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
 <meta name="description" content="Seva Saathi: a bilingual helper for CSC certificates, NREGA wages and written complaints. Student prototype.">
 <style>html{color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 <style>
-/* Layout: one narrow column like a public-service portal; white header with a soft saffron-white-green rule; pastel panels; light theme only, by choice. */
+/* Layout: picture-first single column; chunky "sticker" buttons with ink outline + drop shadow; pastel tiles; light theme only, by choice. */
 :root{
   color-scheme:light;
-  --bg:#F4F7FB; --paper:#FFFFFF; --ink:#1C2B45; --muted:#5A6780; --line:#D8E1EE;
-  --jade:#1F4E8C; --jade-soft:#E7F0FB; --stamp:#B54708; --stamp-soft:#FFF1E3;
-  --verify:#7A5B00; --verify-soft:#FFF6D6; --ok:#1E7B45; --ok-soft:#E7F5EC;
-  --saffron:#FBD9B0; --leaf:#BFE3C9; --lav:#ECEBFB;
+  --bg:#F5F7FC; --paper:#FFFFFF; --ink:#1E2A4A; --muted:#5D6886; --line:#DCE3F0;
+  --blue:#DCEBFF; --peach:#FFE3C7; --mint:#D3F1DF; --lilac:#E6E1FF; --butter:#FFF1BF; --rose:#FFDADA;
+  --navy:#2A4C8F; --warn:#C2410C; --good:#1F7A46; --verify:#7A5B00;
   --display:"Baloo 2","Mukta",system-ui,sans-serif;
   --body:"Mukta",system-ui,-apple-system,"Segoe UI",sans-serif;
   --fs:1rem;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:var(--fs);line-height:1.55}
-body.assist{--fs:1.125rem}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:var(--fs);line-height:1.45}
+body.assist{--fs:1.15rem}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
-.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);color:var(--jade);border-bottom:1px solid var(--line)}
-header::after{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--saffron) 0 33.3%,var(--paper) 33.3% 66.6%,var(--leaf) 66.6%)}
-header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
-.brand{font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1;cursor:pointer;background:none;border:0;color:inherit;padding:0}
-.brand small{display:block;font-family:var(--body);font-weight:500;font-size:.75rem;color:var(--muted);letter-spacing:.02em}
-.hctl{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.pillbtn{font:600 .875rem var(--body);border:1.5px solid var(--line);background:var(--paper);color:var(--jade);border-radius:999px;padding:4px 12px;cursor:pointer}
-.pillbtn[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade)}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--verify);outline-offset:2px}
-main{padding-block:20px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-main>*{min-width:0}
-h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
-h1{font-size:1.75rem}
-h2{font-size:1.35rem}
-h3{font-size:1.1rem}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:1.7rem} h2{font-size:1.3rem} h3{font-size:1.05rem}
 p{margin:0}
-.lede{color:var(--muted)}
-.svc-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.svc{display:grid;gap:8px;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;color:inherit;font:inherit}
-.svc:hover{border-color:var(--jade)}
-.svc .tag{font-size:.8rem;font-weight:600;color:var(--jade);text-transform:uppercase;letter-spacing:.06em}
-.svc .go{font-weight:700;color:var(--jade)}
-.evid{font-size:.875rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
-.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--line)}
-.tab{font:600 .95rem var(--body);background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:8px 12px;color:var(--muted);cursor:pointer;white-space:nowrap}
-.tab[aria-selected="true"]{color:var(--jade);border-bottom-color:var(--jade)}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0}
-.facts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.fact{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:2px;align-content:start}
-.fact .k{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
-.fact .v{font-family:var(--display);font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
-.fact .n{font-size:.875rem;color:var(--muted)}
-.verify{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--verify);background:var(--verify-soft);border:1px dashed var(--verify);border-radius:4px;padding:0 6px;vertical-align:middle}
-.stampbox{background:var(--stamp-soft);border:1.5px solid var(--stamp);border-radius:12px;padding:14px;display:grid;gap:6px}
-.stampbox strong{color:var(--stamp)}
-.okbox{background:var(--ok-soft);border:1.5px solid var(--ok);border-radius:12px;padding:14px;display:grid;gap:6px}
-ol.steps,ul.list{margin:0;padding-left:1.3em;display:grid;gap:6px}
-.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
-.check:last-child{border-bottom:0}
-.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--jade);flex:none}
-.check.done span{text-decoration:line-through;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:600 .95rem var(--body);border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;text-align:left}
-.chip[aria-pressed="true"]{border-color:var(--stamp);background:var(--stamp-soft);color:var(--stamp)}
-.who{display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
-.who dt{font-weight:700}
-.who dd{margin:0;color:var(--muted)}
-.esc{display:grid;gap:0;counter-reset:e}
-.esc li{list-style:none;position:relative;padding:0 0 14px 34px;counter-increment:e}
-.esc li::before{content:counter(e);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--jade);color:#fff;font:700 .8rem/24px var(--body);text-align:center}
-.esc li::after{content:"";position:absolute;left:11px;top:26px;bottom:2px;width:2px;background:var(--line)}
-.esc li:last-child::after{display:none}
-.esc{padding:0;margin:0}
+svg.i{width:1.4em;height:1.4em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:2px solid var(--ink)}
+header::after{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--peach) 0 33.3%,var(--paper) 33.3% 66.6%,var(--mint) 66.6%)}
+header .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
+.brand b{font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1}
+.brand .av{width:38px;height:38px}
+.hctl{margin-left:auto;display:flex;gap:6px}
+.tog{display:flex;align-items:center;gap:4px;font:700 .85rem var(--body);border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.tog[aria-pressed="true"]{background:var(--butter)}
+.tog svg.i{width:1.1em;height:1.1em}
+
+main{padding-block:18px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+main>*{min-width:0}
+
+/* sticker button */
+.stk{border:2.5px solid var(--ink);border-radius:20px;box-shadow:0 5px 0 var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.stk:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.stk:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+@media (prefers-reduced-motion:reduce){.stk,.stk:hover,.stk:active{transition:none;transform:none}}
+.b-blue{background:var(--blue)}.b-peach{background:var(--peach)}.b-mint{background:var(--mint)}.b-lilac{background:var(--lilac)}.b-butter{background:var(--butter)}.b-rose{background:var(--rose)}
+.badge{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:2.5px solid var(--ink);background:var(--paper);flex:none}
+.badge svg.i{width:30px;height:30px}
+.badge.b-blue{background:var(--blue)}.badge.b-peach{background:var(--peach)}.badge.b-mint{background:var(--mint)}.badge.b-lilac{background:var(--lilac)}.badge.b-butter{background:var(--butter)}.badge.b-rose{background:var(--rose)}
+
+/* home */
+.hello{display:flex;align-items:center;gap:12px}
+.hello .av{width:64px;height:64px;flex:none}
+.bubble{position:relative;background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;padding:10px 14px;font-family:var(--display);font-weight:600;font-size:1.15rem}
+.bubble::before{content:"";position:absolute;left:-18px;top:12px;border:8px solid transparent;border-right-color:var(--ink)}
+.talk{display:flex;align-items:center;gap:14px;padding:16px;text-align:left;width:100%}
+.talk .big{width:72px;height:72px;border-radius:50%;background:var(--navy);display:grid;place-items:center;border:2.5px solid var(--ink);flex:none}
+.talk .big svg{width:34px;height:34px;fill:#fff}
+.talk h2{font-size:1.45rem}
+.talk .sub{color:var(--muted);font-weight:600}
+.tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.tile{display:grid;gap:10px;padding:16px;text-align:left}
+.tile .top{display:flex;align-items:center;gap:12px}
+.tile h2{font-size:1.25rem}
+.stat{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.7);border:2px dashed var(--ink);border-radius:14px;padding:8px 10px;font-weight:600;font-size:.92rem}
+.ring{width:54px;height:54px;flex:none}
+.ring text{font:800 15px var(--display);fill:var(--ink)}
+.go{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-weight:700;font-size:1.05rem}
+.guards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.guard{display:grid;justify-items:center;gap:6px;text-align:center;font-weight:600;font-size:.85rem;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 6px}
+.guard .badge{width:46px;height:46px}
+.guard .badge svg.i{width:24px;height:24px}
+.no{position:relative}
+.no::after{content:"";position:absolute;left:5px;right:5px;top:50%;border-top:3px solid var(--warn);transform:rotate(-45deg)}
+[hidden]{display:none!important}
+.fine{font-size:.8rem;color:var(--muted)}
+details.src summary{cursor:pointer;font-weight:600;font-size:.85rem;color:var(--muted)}
+details.src ul{margin:6px 0 0;padding-left:1.2em;font-size:.8rem;color:var(--muted)}
+
+/* service */
+.back{display:inline-flex;align-items:center;gap:6px;font:700 .95rem var(--body);background:none;border:0;color:var(--navy);cursor:pointer;padding:0;justify-self:start}
+.shead{display:flex;align-items:center;gap:12px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tab{display:grid;justify-items:center;gap:4px;padding:10px 4px;font:700 .9rem var(--display);line-height:1.1;text-align:center}
+.tab svg.i{width:28px;height:28px}
+.tab[aria-selected="true"]{background:var(--butter);transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px;min-width:0}
+.ph{display:flex;align-items:center;gap:8px}
+.ph svg.i{color:var(--navy)}
+.verify{display:inline-flex;align-items:center;gap:3px;font:700 .68rem var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--verify);background:var(--butter);border:1.5px dashed var(--verify);border-radius:6px;padding:0 6px;vertical-align:middle;white-space:nowrap}
+/* fee bars */
+.bars{display:grid;gap:10px}
+.barrow{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:10px;font-weight:700}
+.bar{height:34px;border:2.5px solid var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font:800 1.1rem var(--display)}
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-top:8px}
+.tl::before{content:"";position:absolute;left:12%;right:12%;top:34px;border-top:3px dashed var(--ink)}
+.tl .pt{position:relative;display:grid;justify-items:center;gap:4px;text-align:center;font-weight:600;font-size:.82rem}
+.tl .pt .badge{width:52px;height:52px}
+.tl .pt b{font-family:var(--display);font-size:1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.mini{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:16px;padding:10px;font-weight:600;font-size:.88rem}
+/* doc grid */
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.doc{position:relative;display:grid;justify-items:center;gap:6px;padding:12px 6px;font:700 .85rem var(--body);text-align:center;line-height:1.2}
+.doc svg.i{width:34px;height:34px}
+.doc .tick{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;background:var(--good);border:2.5px solid var(--ink);display:none;place-items:center;color:#fff}
+.doc .tick svg.i{width:16px;height:16px;stroke-width:3}
+.doc[aria-pressed="true"]{background:var(--mint)}
+.doc[aria-pressed="true"] .tick{display:grid}
+.count{font:800 .9rem var(--display);color:var(--good)}
+/* steps */
+.steps{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;position:relative;padding-bottom:12px}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:25px;top:52px;bottom:0;border-left:3px dotted var(--ink)}
+.steps .badge{width:52px;height:52px;position:relative}
+.steps .n{position:absolute;top:-6px;left:-6px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font:800 .75rem/22px var(--display);text-align:center}
+.steps span{font-weight:600}
+/* issues */
+.issues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.iss{display:grid;justify-items:center;gap:8px;padding:14px 8px;text-align:center;font:700 .95rem var(--display);line-height:1.15}
+.iss .badge{width:60px;height:60px}
+.iss[aria-pressed="true"]{background:var(--rose)}
+.fault{display:flex;align-items:center;gap:10px;background:var(--mint);border:2.5px solid var(--ink);border-radius:16px;padding:10px 12px;font:700 1.05rem var(--display)}
+.fault .badge{width:40px;height:40px;background:var(--good);color:#fff}
+.fault .badge svg.i{width:22px;height:22px;stroke-width:3}
+.means{color:var(--muted);font-weight:600}
+.dos{display:grid;gap:8px}
+.do{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:8px 10px;font-weight:600}
+.do .badge{width:42px;height:42px}
+.do .badge svg.i{width:22px;height:22px}
+.people{display:flex;flex-wrap:wrap;gap:10px}
+.person{display:flex;align-items:center;gap:8px;background:var(--lilac);border:2px solid var(--ink);border-radius:999px;padding:4px 14px 4px 4px;font-weight:700;font-size:.9rem}
+.person .badge{width:36px;height:36px}
+.person .badge svg.i{width:20px;height:20px}
+.ladder{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:l}
+.ladder li{counter-increment:l;display:flex;align-items:center;gap:10px;font-weight:600}
+.ladder li::before{content:counter(l);flex:none;width:30px;height:30px;border-radius:9px;background:var(--peach);border:2.5px solid var(--ink);display:grid;place-items:center;font:800 .95rem var(--display)}
+.otpwarn{display:flex;align-items:center;gap:12px;background:var(--rose);border:2.5px solid var(--ink);border-radius:18px;padding:12px;font:700 1.05rem var(--display)}
+.otpwarn .badge{background:var(--paper);color:var(--warn)}
+/* forms */
 form{display:grid;gap:12px}
 .row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-label{display:grid;gap:4px;font-weight:600;font-size:.92rem}
-input[type=text],input[type=date],input[type=number],select,textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
-textarea{min-height:80px;resize:vertical}
-.btn{font:700 1rem var(--body);background:var(--jade);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;justify-self:start}
-.btn.ghost{background:transparent;color:var(--jade);border:1.5px solid var(--jade)}
+label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+label .lb{display:flex;align-items:center;gap:6px}
+label .lb svg.i{color:var(--navy);width:1.25em;height:1.25em}
+input[type=text],input[type=date],input[type=number],select,textarea{font:inherit;font-weight:500;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:9px 11px;width:100%}
+textarea{min-height:70px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 1.05rem var(--display);padding:10px 20px;justify-self:start;background:var(--blue)}
+.btn.alt{background:var(--peach)}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
-pre.letter{white-space:pre-wrap;font:inherit;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:14px;margin:0;overflow-x:auto}
+.hint{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;color:var(--warn)}
+pre.letter{white-space:pre-wrap;font:inherit;background:var(--butter);border:2px dashed var(--ink);border-radius:14px;padding:14px;margin:0;overflow-x:auto}
 .track{display:grid;gap:10px}
-.trk{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px}
-.trk .meta{font-size:.875rem;color:var(--muted)}
-.status{font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.status.wait{background:var(--jade-soft);color:var(--jade)}
-.status.late{background:var(--stamp-soft);color:var(--stamp)}
-.bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--jade)}
-.bar i.late{background:var(--stamp)}
-.x{background:none;border:0;color:var(--muted);cursor:pointer;font:600 .8rem var(--body);text-decoration:underline;padding:0;justify-self:start}
-.assist-note{display:none;background:var(--verify-soft);border-left:4px solid var(--verify);border-radius:6px;padding:10px 12px;font-size:.95rem}
-body.assist .assist-note{display:block}
-.guard{display:grid;gap:6px;font-size:.9rem;color:var(--muted)}
-.guard ul{margin:0;padding-left:1.2em}
-.back{font:600 .9rem var(--body);background:none;border:0;color:var(--jade);cursor:pointer;padding:0;justify-self:start}
-.empty{color:var(--muted);font-style:italic}
-.srcs{font-size:.82rem;color:var(--muted)}
-details summary{cursor:pointer;font-weight:600}
-@media (prefers-reduced-motion:no-preference){.card,.fact{transition:border-color .15s}}
-/* Voice agent */
-.vhero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;text-align:left;background:linear-gradient(135deg,var(--jade-soft),var(--lav));border:1.5px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;color:inherit;font:inherit}
-.vhero:hover{border-color:var(--jade)}
-.vhero .ic{width:56px;height:56px;border-radius:50%;background:var(--jade);display:grid;place-items:center}
-.vhero .ic svg{width:26px;height:26px;fill:#fff}
-.vhero .go{font-weight:700;color:var(--jade)}
-.vpanel{background:linear-gradient(180deg,var(--jade-soft),var(--paper) 70%);border:1px solid var(--line);border-radius:16px;padding:20px 16px;display:grid;gap:14px;justify-items:center;text-align:center}
-.mic{width:96px;height:96px;border-radius:50%;border:0;background:var(--jade);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 8px var(--jade-soft)}
+.trk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px}
+.trk .ring{width:58px;height:58px}
+.trk .meta{font-size:.82rem;color:var(--muted)}
+.pill{font:800 .78rem var(--display);border:2px solid var(--ink);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.pill.ok{background:var(--mint)}.pill.late{background:var(--rose)}
+.trk .next{grid-column:1/-1;font-size:.88rem;font-weight:600}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;font:600 .8rem var(--body);text-decoration:underline;padding:0}
+.empty{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:600}
+.assist-note{display:none;align-items:center;gap:10px;background:var(--butter);border:2px dashed var(--ink);border-radius:14px;padding:10px 12px;font-weight:600}
+body.assist .assist-note{display:flex}
+
+/* voice */
+.vstage{display:grid;justify-items:center;gap:12px;text-align:center;background:linear-gradient(180deg,var(--blue),var(--lilac));border:2.5px solid var(--ink);border-radius:24px;padding:18px 14px}
+.vstage .av{width:120px;height:120px}
+.mouth{transform-origin:60px 80px}
+.speaking .mouth{animation:talk .28s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.4)}to{transform:scaleY(1.3)}}
+.listening .ear{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.speaking .mouth,.listening .ear{animation:none}}
+.mic{width:92px;height:92px;border-radius:50%;background:var(--navy);display:grid;place-items:center;box-shadow:0 6px 0 var(--ink)}
 .mic svg{width:40px;height:40px;fill:#fff}
-.mic.on{background:var(--stamp);box-shadow:0 0 0 8px var(--stamp-soft)}
-@media (prefers-reduced-motion:no-preference){.mic.on{animation:pulse 1.2s ease-in-out infinite}.vstate.speaking .dot{animation:pulse 1s infinite}}
-@keyframes pulse{50%{box-shadow:0 0 0 16px var(--stamp-soft)}}
-.vstate{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--muted);min-height:1.6em}
-.vstate .dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.vstate.listening .dot{background:var(--stamp)}
-.vstate.speaking .dot{background:var(--ok)}
-.partial{color:var(--muted);font-style:italic;min-height:1.5em}
+.mic.on{background:var(--warn)}
+.vstate{font:700 1.05rem var(--display);min-height:1.4em}
+.partial{color:var(--muted);font-style:italic;min-height:1.3em}
 .vtools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.small{font:600 .875rem var(--body);border:1.5px solid var(--line);background:var(--paper);color:var(--jade);border-radius:999px;padding:6px 14px;cursor:pointer}
-.small[aria-pressed="false"]{color:var(--muted)}
-.convo{display:grid;gap:10px;max-height:min(60vh,520px);overflow-y:auto;padding:4px}
-.msg{max-width:85%;padding:10px 14px;border-radius:14px;line-height:1.5;overflow-wrap:anywhere}
-.msg.agent{background:var(--jade-soft);border:1px solid #CFDDF1;border-bottom-left-radius:4px;justify-self:start}
-.msg.user{background:var(--paper);border:1px solid var(--line);border-bottom-right-radius:4px;justify-self:end}
-.msg.warn{background:var(--stamp-soft);border-color:var(--stamp)}
-.msg .who{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ico{display:inline-flex;align-items:center;gap:6px;font:700 .85rem var(--display);padding:6px 12px;border-radius:999px;box-shadow:0 3px 0 var(--ink);border-width:2px}
+.ico[aria-pressed="false"]{opacity:.65}
+.convo{display:grid;gap:10px;max-height:min(55vh,480px);overflow-y:auto;padding:4px}
+.msg{display:flex;gap:8px;align-items:flex-end;max-width:90%}
+.msg .av{width:34px;height:34px;flex:none}
+.msg .tx{padding:9px 13px;border:2px solid var(--ink);border-radius:16px;line-height:1.45;overflow-wrap:anywhere}
+.msg.agent{justify-self:start}.msg.agent .tx{background:var(--blue);border-bottom-left-radius:4px}
+.msg.user{justify-self:end}.msg.user .tx{background:var(--paper);border-bottom-right-radius:4px}
+.msg.warn .tx{background:var(--rose)}
 .msg .act{margin-top:8px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 .9rem var(--body);padding:7px 12px;border-radius:999px;box-shadow:0 3px 0 var(--ink);border-width:2px}
 .typebar{display:flex;gap:8px}
 .typebar input{flex:1;min-width:0}
-.sugg{display:flex;flex-wrap:wrap;gap:8px}
-.sugg .chip{font-size:.9rem;padding:6px 12px;background:var(--paper)}
-.vnote{font-size:.85rem;color:var(--muted)}
+.typebar .btn{padding:9px 14px}
 </style>
 
 <header><div class="wrap">
-  <button class="brand" id="home-btn" type="button">Seva Saathi<small id="tagline"></small></button>
+  <button class="brand" id="home-btn" type="button" aria-label="Seva Saathi home"><span id="brand-av"></span><b>Seva Saathi</b></button>
   <div class="hctl">
-    <button class="pillbtn" id="lang-en" type="button" aria-pressed="true">English</button>
-    <button class="pillbtn" id="lang-hi" type="button" aria-pressed="false">हिंदी</button>
-    <button class="pillbtn" id="assist-btn" type="button" aria-pressed="false"></button>
+    <button class="tog" id="lang-btn" type="button" aria-label="Switch language"></button>
+    <button class="tog" id="assist-btn" type="button" aria-pressed="false"></button>
   </div>
 </div></header>
 
@@ -160,218 +222,209 @@ let lang=store.get('ss_lang','en'), assist=store.get('ss_assist',false);
 let view='home', svcId=null, tab='before', issue=null;
 const L=o=>typeof o==='string'?o:(o[lang]??o.en);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const V=()=>`<span class="verify">${L(UI.verify)}</span>`;
+
+/* ---------- icons ---------- */
+const P={
+ rupee:'M6 4h12M6 9h12M6 4c6 0 8 2 8 5s-3 5-8 5l8 6',
+ doc:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
+ id:'M3 6h18v12H3zM8 9.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM5.5 17c.3-1.6 1.3-2.5 2.5-2.5s2.2.9 2.5 2.5M13 10h5M13 14h4',
+ photo:'M4 4h16v16H4zM12 8a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM7 20c.8-2.6 2.8-4 5-4s4.2 1.4 5 4',
+ home:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
+ phone:'M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2',
+ bank:'M3 9l9-5 9 5M4 9h16M6 9v8M10 9v8M14 9v8M18 9v8M3 20h18',
+ finger:'M12 3a7 7 0 0 0-7 7v3M19 10a7 7 0 0 0-3-5.7M12 7a3 3 0 0 0-3 3v4c0 2-1 4-2 5M15 10v3c0 3-1 6-3 8M12 10v4c0 2-.5 4-1.5 5.5M19 13c0 2-.5 4-1.5 6',
+ clock:'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM12 7v5l3 2',
+ wifioff:'M2 8.5a15 15 0 0 1 4-2.5M22 8.5A15 15 0 0 0 11 5M5 12.5a10 10 0 0 1 3-2M19 12.5a10 10 0 0 0-4-2.2M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18',
+ officer:'M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21c0-4 4-6 8-6s8 2 8 6',
+ receipt:'M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4',
+ warn:'M12 3l10 18H2zM12 10v4M12 18h.01',
+ check:'M5 12l5 5 9-10',
+ mega:'M3 10v4h3l7 5V5L6 10zM16 9a3 3 0 0 1 0 6M19 6a7 7 0 0 1 0 12',
+ search:'M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM21 21l-5-5',
+ shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
+ book:'M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6M20 4v14h-6',
+ money:'M2 7h20v10H2zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM5 10v.01M19 14v.01',
+ building:'M4 21V5l8-3 8 3v16M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2',
+ x:'M6 6l12 12M18 6L6 18',
+ cal:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',
+ sms:'M4 4h16v12H8l-4 4zM8 9h8M8 12h5',
+ pen:'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3',
+ copy:'M8 8h12v12H8zM4 16V4h12',
+ arrow:'M5 12h14M13 6l6 6-6 6',
+ back:'M19 12H5M11 6l-6 6 6 6',
+ eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z',
+ group:'M9 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM17 6a2.5 2.5 0 1 1 0 5M3 20c0-3 3-5 6-5s6 2 6 5M16 15c3 0 5 1.5 5 4',
+ speaker:'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6',
+ mute:'M4 9v6h4l5 4V5L8 9zM17 9l4 6M21 9l-4 6',
+ play:'M7 4l13 8-13 8z',
+ stop:'M6 6h12v12H6z',
+ refresh:'M20 11a8 8 0 1 0-2 6M20 5v6h-6',
+ heart:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+ lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',
+ drop:'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',
+ send:'M3 11l18-8-8 18-2-8z',
+ globe:'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+ cash:'M3 6h18v12H3zM7 12h.01M17 12h.01M12 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z'
+};
+const I=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]||P.doc}"/></svg>`;
+const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg>';
+const AV=(cls='')=>`<svg class="av ${cls}" viewBox="0 0 120 120" aria-hidden="true">
+ <circle cx="60" cy="60" r="56" fill="#FFF1BF" stroke="#1E2A4A" stroke-width="4"/>
+ <path d="M28 58c0-22 14-36 32-36s32 14 32 36" fill="#3B3355" stroke="#1E2A4A" stroke-width="4"/>
+ <ellipse cx="60" cy="66" rx="29" ry="31" fill="#F6C9A2" stroke="#1E2A4A" stroke-width="4"/>
+ <path d="M33 52c8-10 18-14 27-14s19 4 27 14" fill="#3B3355"/>
+ <circle cx="49" cy="64" r="4.5" fill="#1E2A4A"/><circle cx="71" cy="64" r="4.5" fill="#1E2A4A"/>
+ <circle cx="42" cy="76" r="5" fill="#FF9F9F" opacity=".6"/><circle cx="78" cy="76" r="5" fill="#FF9F9F" opacity=".6"/>
+ <ellipse class="mouth" cx="60" cy="80" rx="8" ry="5" fill="#B5434F" stroke="#1E2A4A" stroke-width="3"/>
+ <path d="M24 66a36 36 0 0 1 72 0" fill="none" stroke="#2A4C8F" stroke-width="5"/>
+ <rect class="ear" x="16" y="60" width="12" height="20" rx="6" fill="#2A4C8F" stroke="#1E2A4A" stroke-width="3"/>
+ <rect x="92" y="60" width="12" height="20" rx="6" fill="#2A4C8F" stroke="#1E2A4A" stroke-width="3"/>
+ <path d="M22 78c0 12 10 18 24 18" fill="none" stroke="#2A4C8F" stroke-width="4"/><circle cx="48" cy="96" r="4" fill="#2A4C8F"/>
+</svg>`;
+const RING=(pct,color,label)=>{const r=22,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 54 54" role="img" aria-label="${label||pct+'%'}"><circle cx="27" cy="27" r="${r}" fill="#fff" stroke="#DCE3F0" stroke-width="7"/><circle cx="27" cy="27" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(Math.min(pct,100)/100*c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 27 27)"/><text x="27" y="32" text-anchor="middle">${label||pct+'%'}</text></svg>`};
+const VER=()=>`<span class="verify">${I('search')}${L(UI.verify)}</span>`;
 
 const UI={
-  tagline:{en:'Your guide at the last mile',hi:'आख़िरी पड़ाव पर आपका साथी'},
-  assist:{en:'Helping someone',hi:'किसी की मदद कर रहे हैं'},
-  verify:{en:'To verify',hi:'जाँचना बाकी'},
-  homeH:{en:'What do you need help with?',hi:'आपको किस काम में मदद चाहिए?'},
-  homeP:{en:'Pick a service. You will see the official fee, the papers you need, what to do if something fails, and how to make a written complaint.',hi:'सेवा चुनिए। आपको सरकारी फ़ीस, ज़रूरी काग़ज़, कुछ गड़बड़ होने पर क्या करें, और लिखित शिकायत कैसे करें — सब दिखेगा।'},
-  open:{en:'Open guide →',hi:'गाइड खोलें →'},
-  back:{en:'← All services',hi:'← सभी सेवाएँ'},
-  tBefore:{en:'Before you go',hi:'जाने से पहले'},
-  tWrong:{en:'Something went wrong',hi:'कुछ गड़बड़ हुई'},
-  tRecord:{en:'Make a record',hi:'रिकॉर्ड बनाएँ'},
-  docs:{en:'Papers to carry',hi:'साथ ले जाने वाले काग़ज़'},
-  steps:{en:'What happens, step by step',hi:'क्या होता है, क़दम-दर-क़दम'},
-  showOp:{en:'Show this to the operator or official',hi:'यह ऑपरेटर या अधिकारी को दिखाएँ'},
-  copy:{en:'Copy text',hi:'टेक्स्ट कॉपी करें'},
-  copied:{en:'Copied',hi:'कॉपी हो गया'},
-  copyFail:{en:'Select the text above and copy it',hi:'ऊपर का टेक्स्ट चुनकर कॉपी करें'},
-  pickIssue:{en:'What happened?',hi:'क्या हुआ?'},
-  pickHint:{en:'Tap the problem closest to yours.',hi:'अपनी समस्या से मिलता-जुलता विकल्प चुनें।'},
-  means:{en:'What this usually means',hi:'इसका आम तौर पर मतलब'},
-  tryNow:{en:'What you can do now',hi:'अभी आप क्या कर सकते हैं'},
-  whoFix:{en:'Who can fix it',hi:'कौन ठीक कर सकता है'},
-  escH:{en:'If it is still not fixed',hi:'अगर फिर भी ठीक न हो'},
-  notYou:{en:'This is not your fault.',hi:'यह आपकी ग़लती नहीं है।'},
-  recH:{en:'Turn a spoken complaint into a written one',hi:'मौखिक शिकायत को लिखित बनाएँ'},
-  recP:{en:'Written complaints with a date and place are harder to ignore. Nothing you type here leaves this phone.',hi:'तारीख़ और जगह के साथ लिखी शिकायत को टालना मुश्किल होता है। यहाँ लिखी कोई बात इस फ़ोन से बाहर नहीं जाती।'},
-  fDate:{en:'Date it happened',hi:'घटना की तारीख़'},
-  fPlace:{en:'Place (CSC, bank, block office…)',hi:'जगह (CSC, बैंक, ब्लॉक ऑफ़िस…)'},
-  fIssue:{en:'What went wrong',hi:'क्या गड़बड़ हुई'},
-  fPaid:{en:'Amount you were asked to pay (₹)',hi:'आपसे माँगी गई रक़म (₹)'},
-  fDetail:{en:'Anything else (optional)',hi:'और कुछ (वैकल्पिक)'},
-  noPersonal:{en:'Do not write your Aadhaar number, bank account, PIN or OTP here.',hi:'यहाँ अपना आधार नंबर, बैंक खाता, PIN या OTP न लिखें।'},
-  make:{en:'Write my complaint',hi:'मेरी शिकायत लिखें'},
-  letterH:{en:'Your complaint',hi:'आपकी शिकायत'},
-  whereSend:{en:'Where to submit it',hi:'कहाँ जमा करें'},
-  trackH:{en:'Track a complaint you filed',hi:'दर्ज शिकायत पर नज़र रखें'},
-  trackP:{en:'Save the reference number you were given. We count the days against the official deadline.',hi:'मिला हुआ रेफ़रेंस नंबर सेव करें। हम सरकारी समय-सीमा के हिसाब से दिन गिनते हैं।'},
-  fRef:{en:'Reference / registration number',hi:'रेफ़रेंस / पंजीकरण नंबर'},
-  fFiled:{en:'Date filed',hi:'दर्ज करने की तारीख़'},
-  fWhere:{en:'Filed with',hi:'कहाँ दर्ज की'},
-  save:{en:'Save to this phone',hi:'इस फ़ोन पर सेव करें'},
-  none:{en:'No complaints saved yet. Example: CPGRAMS reference filed 20 days ago would show 20 of 30 days used.',hi:'अभी कोई शिकायत सेव नहीं है। उदाहरण: 20 दिन पहले दर्ज CPGRAMS शिकायत "30 में से 20 दिन" दिखाएगी।'},
-  day:{en:'day',hi:'दिन'},
-  of:{en:'of',hi:'में से'},
-  daysUsed:{en:'days used',hi:'दिन बीते'},
-  onTime:{en:'Within deadline',hi:'समय-सीमा में'},
-  overdue:{en:'Overdue — escalate',hi:'देर हो गई — आगे बढ़ाएँ'},
-  remove:{en:'Remove',hi:'हटाएँ'},
-  nextEsc:{en:'Next step',hi:'अगला क़दम'},
-  guardH:{en:'What Seva Saathi will never do',hi:'सेवा साथी कभी नहीं करेगा'},
-  g1:{en:'Ask for your Aadhaar number, bank details, PIN, password or OTP.',hi:'आपका आधार नंबर, बैंक विवरण, PIN, पासवर्ड या OTP माँगना।'},
-  g2:{en:'Approve a benefit, change a government record, or act for any department.',hi:'कोई लाभ मंज़ूर करना, सरकारी रिकॉर्ड बदलना या किसी विभाग की ओर से काम करना।'},
-  g3:{en:'Send anything you type to a server. Saved items stay on this device.',hi:'आपकी लिखी कोई बात सर्वर पर भेजना। सेव की गई चीज़ें इसी डिवाइस पर रहती हैं।'},
-  proto:{en:'Student prototype. Fees, timelines and contacts marked "To verify" come from research and must be checked against your state’s official portal before real use.',hi:'छात्र प्रोटोटाइप। "जाँचना बाकी" वाली फ़ीस, समय-सीमा और संपर्क शोध से लिए गए हैं; असली उपयोग से पहले अपने राज्य के सरकारी पोर्टल से जाँचें।'},
-  srcH:{en:'Evidence behind this guide',hi:'इस गाइड के पीछे के सबूत'},
-  aNoteBefore:{en:'Read the fee and papers aloud. Let the person tick each paper themselves.',hi:'फ़ीस और काग़ज़ ज़ोर से पढ़कर सुनाएँ। व्यक्ति को ख़ुद हर काग़ज़ पर निशान लगाने दें।'},
-  aNoteWrong:{en:'If an OTP is needed, hand the phone back. The person types it themselves; never read it out.',hi:'अगर OTP चाहिए, फ़ोन व्यक्ति को लौटा दें। वे ख़ुद टाइप करें; OTP कभी ज़ोर से न पढ़ें।'},
-  aNoteRec:{en:'Write in the person’s own words. Read the finished complaint back before they submit it.',hi:'व्यक्ति के अपने शब्दों में लिखें। जमा करने से पहले पूरी शिकायत पढ़कर सुनाएँ।'}
+ hi:{en:'Hi! What do you need?',hi:'नमस्ते! क्या मदद चाहिए?'},
+ assist:{en:'Helper',hi:'सहायक'},
+ verify:{en:'verify',hi:'जाँचें'},
+ open:{en:'Open',hi:'खोलें'},
+ back:{en:'Back',hi:'वापस'},
+ tBefore:{en:'Before you go',hi:'जाने से पहले'},
+ tWrong:{en:'Problem?',hi:'दिक़्क़त?'},
+ tRecord:{en:'Complain',hi:'शिकायत'},
+ fee:{en:'Fee',hi:'फ़ीस'},
+ docs:{en:'Carry these',hi:'ये साथ ले जाएँ'},
+ tapTick:{en:'tap to tick',hi:'टैप करके टिक करें'},
+ steps:{en:'How it works',hi:'कैसे होता है'},
+ pickIssue:{en:'What happened?',hi:'क्या हुआ?'},
+ notYou:{en:'Not your fault!',hi:'आपकी ग़लती नहीं!'},
+ tryNow:{en:'Do this now',hi:'अभी यह करें'},
+ whoFix:{en:'Who can fix it',hi:'कौन ठीक करेगा'},
+ escH:{en:'Still stuck? Go up',hi:'फिर भी अटके? आगे बढ़ें'},
+ otp:{en:'Never share OTP or PIN',hi:'OTP या PIN कभी न बताएँ'},
+ recH:{en:'Write it down',hi:'लिखकर दें'},
+ fDate:{en:'When',hi:'कब'},
+ fPlace:{en:'Where',hi:'कहाँ'},
+ fIssue:{en:'What happened',hi:'क्या हुआ'},
+ fPaid:{en:'₹ asked',hi:'कितने ₹ माँगे'},
+ fDetail:{en:'More (optional)',hi:'और (वैकल्पिक)'},
+ noPersonal:{en:'No Aadhaar, bank no., PIN or OTP here',hi:'यहाँ आधार, खाता नंबर, PIN या OTP न लिखें'},
+ make:{en:'Make my letter',hi:'मेरा पत्र बनाएँ'},
+ copy:{en:'Copy',hi:'कॉपी'},
+ copied:{en:'Copied!',hi:'कॉपी हो गया!'},
+ copyFail:{en:'Select & copy',hi:'चुनकर कॉपी करें'},
+ whereSend:{en:'Give it to',hi:'यहाँ जमा करें'},
+ trackH:{en:'Track my complaint',hi:'मेरी शिकायत ट्रैक करें'},
+ fRef:{en:'Reference no.',hi:'रेफ़रेंस नंबर'},
+ fFiled:{en:'Filed on',hi:'दर्ज तारीख़'},
+ fWhere:{en:'Filed with',hi:'कहाँ दर्ज'},
+ save:{en:'Save',hi:'सेव करें'},
+ none:{en:'Nothing saved yet',hi:'अभी कुछ सेव नहीं'},
+ days:{en:'days',hi:'दिन'},
+ onTime:{en:'On time',hi:'समय पर'},
+ overdue:{en:'Late! Go up',hi:'देर! आगे बढ़ें'},
+ remove:{en:'Remove',hi:'हटाएँ'},
+ nextEsc:{en:'Next',hi:'अगला'},
+ g1:{en:'Never asks for OTP',hi:'OTP कभी नहीं माँगता'},
+ g2:{en:'Not a government office',hi:'सरकारी दफ़्तर नहीं'},
+ g3:{en:'Stays on your phone',hi:'आपके फ़ोन पर ही रहता है'},
+ proto:{en:'Student prototype. Items marked "verify" need checking with your state’s official portal.',hi:'छात्र प्रोटोटाइप। "जाँचें" वाली बातें अपने राज्य के सरकारी पोर्टल से जाँचें।'},
+ srcH:{en:'Evidence (Research Pack 4)',hi:'सबूत (रिसर्च पैक 4)'},
+ aNote:{en:'Read it aloud. Let them tap. Never read out their OTP.',hi:'ज़ोर से पढ़ें। उन्हें ख़ुद टैप करने दें। उनका OTP कभी न पढ़ें।'}
 };
 
 const SERVICES={
  csc:{
-  tag:{en:'Common Service Centre',hi:'कॉमन सर्विस सेंटर'},
-  name:{en:'Get an income, caste or residence certificate',hi:'आय, जाति या निवास प्रमाण-पत्र बनवाएँ'},
-  pitch:{en:'Know the real fee before you pay. Get a receipt. Know where to complain.',hi:'पैसे देने से पहले असली फ़ीस जानें। रसीद लें। शिकायत की जगह जानें।'},
-  evid:{en:'In one Jharkhand survey, 71% of certificate applicants were overcharged and only 22% had seen the rate list. (Pack 4, Source 4)',hi:'झारखंड के एक सर्वे में 71% आवेदकों से ज़्यादा पैसे लिए गए और सिर्फ़ 22% ने रेट लिस्ट देखी थी। (पैक 4, स्रोत 4)'},
-  facts:[
-   {k:{en:'Official fee',hi:'सरकारी फ़ीस'},v:'₹30',n:{en:'Per certificate, Jharkhand example. Ask to see the printed rate list.',hi:'प्रति प्रमाण-पत्र, झारखंड का उदाहरण। छपी हुई रेट लिस्ट दिखाने को कहें।'},verify:true},
-   {k:{en:'Average actually paid',hi:'असल में औसत भुगतान'},v:'₹101',n:{en:'In the 2018 survey. Paying this much is a warning sign.',hi:'2018 के सर्वे में। इतना भुगतान ख़तरे का संकेत है।'}},
-   {k:{en:'Where it is issued',hi:'कहाँ जारी होता है'},v:{en:'Tehsil / Circle office',hi:'तहसील / अंचल कार्यालय'},n:{en:'The CSC only submits your form. An official approves it.',hi:'CSC सिर्फ़ फ़ॉर्म जमा करता है। मंज़ूरी अधिकारी देता है।'},verify:true}
-  ],
-  docs:[
-   {en:'Identity proof (any one the form accepts)',hi:'पहचान पत्र (फ़ॉर्म में मान्य कोई एक)'},
-   {en:'Address proof',hi:'पते का प्रमाण'},
-   {en:'Passport-size photo',hi:'पासपोर्ट साइज़ फ़ोटो'},
-   {en:'Self-declaration form (the operator should give it free)',hi:'स्व-घोषणा पत्र (ऑपरेटर को मुफ़्त देना चाहिए)'},
-   {en:'For income: salary slip, land record or ward/panchayat letter',hi:'आय के लिए: वेतन पर्ची, ज़मीन का रिकॉर्ड या वार्ड/पंचायत का पत्र'},
-   {en:'For caste: a parent’s caste certificate if you have one',hi:'जाति के लिए: माता-पिता का जाति प्रमाण-पत्र, अगर हो'},
-   {en:'Your own mobile, so the status SMS comes to you',hi:'अपना मोबाइल, ताकि स्टेटस SMS आपको आए'}
-  ],
-  steps:[
-   {en:'At the CSC, ask to see the official rate list before anything is typed.',hi:'CSC पर कुछ भी टाइप होने से पहले सरकारी रेट लिस्ट दिखाने को कहें।'},
-   {en:'The operator fills the form on the state e-District portal and scans your papers.',hi:'ऑपरेटर राज्य के ई-डिस्ट्रिक्ट पोर्टल पर फ़ॉर्म भरता है और काग़ज़ स्कैन करता है।'},
-   {en:'Pay the listed fee and ask for a printed receipt with an application number.',hi:'लिस्ट वाली फ़ीस दें और आवेदन नंबर वाली छपी रसीद माँगें।'},
-   {en:'An official checks and approves it. This can take several working days.',hi:'अधिकारी जाँच कर मंज़ूरी देता है। इसमें कुछ कार्य-दिवस लग सकते हैं।'},
-   {en:'Check status with the application number on the portal or at any CSC.',hi:'आवेदन नंबर से पोर्टल पर या किसी भी CSC पर स्टेटस देखें।'},
-   {en:'Download or collect the signed certificate.',hi:'हस्ताक्षरित प्रमाण-पत्र डाउनलोड करें या ले लें।'}
-  ],
-  timeline:{en:'Your state’s Public Services Guarantee Act may set a fixed number of days. Ask the operator what it is.',hi:'आपके राज्य का लोक सेवा गारंटी अधिनियम तय दिन बता सकता है। ऑपरेटर से पूछें।'},
+  color:'b-peach', ic:'doc',
+  tag:{en:'CSC certificate',hi:'CSC प्रमाण-पत्र'},
+  name:{en:'Income / caste / residence certificate',hi:'आय / जाति / निवास प्रमाण-पत्र'},
+  stat:{pct:71,color:'#C2410C',t:{en:'were overcharged',hi:'से ज़्यादा पैसे लिए गए'}},
+  docs:[['id',{en:'ID proof',hi:'पहचान पत्र'}],['home',{en:'Address proof',hi:'पते का प्रमाण'}],['photo',{en:'Photo',hi:'फ़ोटो'}],['pen',{en:'Self-declaration',hi:'स्व-घोषणा'}],['money',{en:'Income proof',hi:'आय का प्रमाण'}],['doc',{en:'Parent’s caste cert.',hi:'माता-पिता का जाति प्रमाण'}],['phone',{en:'Your mobile',hi:'अपना मोबाइल'}]],
+  steps:[['eye',{en:'See the rate list',hi:'रेट लिस्ट देखें'}],['doc',{en:'Operator fills form',hi:'ऑपरेटर फ़ॉर्म भरता है'}],['receipt',{en:'Pay + take receipt',hi:'पैसे दें + रसीद लें'}],['officer',{en:'Official approves',hi:'अधिकारी मंज़ूरी देता है'}],['search',{en:'Check status',hi:'स्टेटस देखें'}],['check',{en:'Get certificate',hi:'प्रमाण-पत्र लें'}]],
   issues:[
-   {id:'over',label:{en:'Asked to pay more than the fee',hi:'फ़ीस से ज़्यादा पैसे माँगे'},
-    means:{en:'Operators may charge only the approved fee. Extra charges for "form", "typing" or "speed" are usually not allowed.',hi:'ऑपरेटर सिर्फ़ मंज़ूर फ़ीस ले सकता है। "फ़ॉर्म", "टाइपिंग" या "जल्दी" के नाम पर अतिरिक्त पैसे आम तौर पर मना हैं।'},
-    fault:true,
-    tryNow:[{en:'Politely ask to see the rate list.',hi:'विनम्रता से रेट लिस्ट दिखाने को कहें।'},{en:'Ask for a receipt for the full amount you paid.',hi:'जितना पैसा दिया, उसकी पूरी रसीद माँगें।'},{en:'Note the date, time and CSC location. Use "Make a record".',hi:'तारीख़, समय और CSC की जगह नोट करें। "रिकॉर्ड बनाएँ" इस्तेमाल करें।'}],
-    who:[[{en:'District e-Governance Society / CSC district manager',hi:'ज़िला ई-गवर्नेंस सोसाइटी / CSC ज़िला प्रबंधक'},{en:'Oversees CSC operators in your district',hi:'आपके ज़िले के CSC ऑपरेटरों की निगरानी'}]],
-    esc:[{en:'Complain to the CSC district manager with your receipt.',hi:'रसीद के साथ CSC ज़िला प्रबंधक से शिकायत करें।'},{en:'Call the CSC helpline: 1800-121-3468',hi:'CSC हेल्पलाइन पर कॉल करें: 1800-121-3468'},{en:'File on the state grievance portal or CPGRAMS (pgportal.gov.in).',hi:'राज्य शिकायत पोर्टल या CPGRAMS (pgportal.gov.in) पर दर्ज करें।'}],escVerify:[1]},
-   {id:'down',label:{en:'Server or internet is down',hi:'सर्वर या इंटरनेट बंद है'},
-    means:{en:'The portal or the CSC’s connection failed. In the survey, 37% had to come back for this reason.',hi:'पोर्टल या CSC का कनेक्शन बंद था। सर्वे में 37% को इसी वजह से दोबारा आना पड़ा।'},
-    fault:true,
-    tryNow:[{en:'Do not pay until your form is actually submitted.',hi:'फ़ॉर्म सच में जमा होने तक पैसे न दें।'},{en:'Ask if another nearby CSC is working.',hi:'पूछें कि पास का कोई और CSC चल रहा है या नहीं।'},{en:'Ask when the operator expects it back and come at that time.',hi:'पूछें कि कब ठीक होगा और उसी समय आएँ।'}],
-    who:[[{en:'CSC operator',hi:'CSC ऑपरेटर'},{en:'Can tell you if it is their connection or the portal',hi:'बता सकता है कि दिक़्क़त उनके कनेक्शन में है या पोर्टल में'}]],
-    esc:[{en:'If the portal stays down for days, apply at the tehsil office counter.',hi:'अगर पोर्टल कई दिन बंद रहे, तो तहसील ऑफ़िस काउंटर पर आवेदन करें।'}],escVerify:[0]},
-   {id:'official',label:{en:'Told to also visit an official',hi:'अधिकारी से भी मिलने को कहा'},
-    means:{en:'Some applications need a physical check or signature. In the survey, 42% still had to visit an official.',hi:'कुछ आवेदनों में जाँच या हस्ताक्षर ज़रूरी होता है। सर्वे में 42% को फिर भी अधिकारी के पास जाना पड़ा।'},
-    fault:false,
-    tryNow:[{en:'Ask which official, which office and on which day.',hi:'पूछें कौन अधिकारी, कौन सा ऑफ़िस और किस दिन।'},{en:'Take your receipt with the application number.',hi:'आवेदन नंबर वाली रसीद साथ ले जाएँ।'},{en:'You do not need to pay a middleman to meet the official.',hi:'अधिकारी से मिलने के लिए किसी बिचौलिए को पैसे देने की ज़रूरत नहीं।'}],
-    who:[[{en:'Revenue / circle officer',hi:'राजस्व / अंचल अधिकारी'},{en:'Verifies and signs the certificate',hi:'प्रमाण-पत्र की जाँच और हस्ताक्षर'}]],
-    esc:[{en:'If it is past the guaranteed number of days, write to the appellate officer named under your state’s service guarantee law.',hi:'तय दिन बीत जाएँ तो राज्य के सेवा गारंटी क़ानून के तहत अपीलीय अधिकारी को लिखें।'}],escVerify:[0]},
-   {id:'nostat',label:{en:'No update, no idea of status',hi:'कोई ख़बर नहीं, स्टेटस पता नहीं'},
-    means:{en:'Your application is probably waiting for an official’s approval.',hi:'आपका आवेदन शायद अधिकारी की मंज़ूरी का इंतज़ार कर रहा है।'},
-    fault:false,
-    tryNow:[{en:'Check status with your application number on the e-District portal.',hi:'ई-डिस्ट्रिक्ट पोर्टल पर आवेदन नंबर से स्टेटस देखें।'},{en:'Any CSC can check status. It should not cost much.',hi:'कोई भी CSC स्टेटस देख सकता है। इसमें ज़्यादा ख़र्च नहीं होना चाहिए।'}],
-    who:[[{en:'Tehsil / circle office',hi:'तहसील / अंचल कार्यालय'},{en:'Holds the pending file',hi:'लंबित फ़ाइल वहीं है'}]],
-    esc:[{en:'Appeal under your state’s service guarantee law once the deadline passes.',hi:'समय-सीमा बीतने पर राज्य के सेवा गारंटी क़ानून के तहत अपील करें।'},{en:'File on CPGRAMS or the state grievance portal and save the reference number.',hi:'CPGRAMS या राज्य शिकायत पोर्टल पर दर्ज करें और रेफ़रेंस नंबर सेव करें।'}],escVerify:[0]}
+   {id:'over',ic:'rupee',label:{en:'Asked for extra ₹',hi:'ज़्यादा ₹ माँगे'},fault:true,
+    means:{en:'Only the listed fee is allowed.',hi:'सिर्फ़ लिस्ट वाली फ़ीस मान्य है।'},
+    tryNow:[['eye',{en:'Ask to see the rate list',hi:'रेट लिस्ट दिखाने को कहें'}],['receipt',{en:'Get a receipt for all you paid',hi:'जितना दिया, उसकी रसीद लें'}],['pen',{en:'Note date, time, place',hi:'तारीख़, समय, जगह लिखें'}]],
+    who:[['building',{en:'CSC district manager',hi:'CSC ज़िला प्रबंधक'}]],
+    esc:[[{en:'CSC district manager',hi:'CSC ज़िला प्रबंधक'}],[{en:'CSC helpline 1800-121-3468',hi:'CSC हेल्पलाइन 1800-121-3468'},1],[{en:'CPGRAMS: pgportal.gov.in',hi:'CPGRAMS: pgportal.gov.in'}]]},
+   {id:'down',ic:'wifioff',label:{en:'Server down',hi:'सर्वर बंद'},fault:true,
+    means:{en:'37% had to come back for this.',hi:'37% को इसी वजह से दोबारा आना पड़ा।'},
+    tryNow:[['lock',{en:'Don’t pay until submitted',hi:'जमा होने तक पैसे न दें'}],['building',{en:'Try another CSC nearby',hi:'पास का दूसरा CSC आज़माएँ'}],['clock',{en:'Ask when to come back',hi:'पूछें कब आना है'}]],
+    who:[['officer',{en:'CSC operator',hi:'CSC ऑपरेटर'}]],
+    esc:[[{en:'Apply at tehsil counter',hi:'तहसील काउंटर पर आवेदन करें'},1]]},
+   {id:'official',ic:'officer',label:{en:'Sent to an official',hi:'अधिकारी के पास भेजा'},fault:false,
+    means:{en:'Some forms need a signature. 42% had to go.',hi:'कुछ फ़ॉर्म पर हस्ताक्षर चाहिए। 42% को जाना पड़ा।'},
+    tryNow:[['officer',{en:'Ask: which official, which day',hi:'पूछें: कौन अधिकारी, किस दिन'}],['receipt',{en:'Take your receipt',hi:'रसीद साथ ले जाएँ'}],['x',{en:'No middleman needed',hi:'बिचौलिए की ज़रूरत नहीं'}]],
+    who:[['officer',{en:'Revenue officer',hi:'राजस्व अधिकारी'}]],
+    esc:[[{en:'Appellate officer (service guarantee law)',hi:'अपीलीय अधिकारी (सेवा गारंटी क़ानून)'},1]]},
+   {id:'nostat',ic:'search',label:{en:'No update',hi:'कोई ख़बर नहीं'},fault:false,
+    means:{en:'Probably waiting for approval.',hi:'शायद मंज़ूरी का इंतज़ार है।'},
+    tryNow:[['search',{en:'Check with application no.',hi:'आवेदन नंबर से जाँचें'}],['building',{en:'Any CSC can check',hi:'कोई भी CSC देख सकता है'}]],
+    who:[['building',{en:'Tehsil office',hi:'तहसील कार्यालय'}]],
+    esc:[[{en:'Appeal after the deadline',hi:'समय-सीमा के बाद अपील'},1],[{en:'CPGRAMS: pgportal.gov.in',hi:'CPGRAMS: pgportal.gov.in'}]]}
   ],
-  submitTo:{en:'CSC district manager (District e-Governance Society), your state grievance portal, or CPGRAMS at pgportal.gov.in.',hi:'CSC ज़िला प्रबंधक (ज़िला ई-गवर्नेंस सोसाइटी), राज्य शिकायत पोर्टल, या pgportal.gov.in पर CPGRAMS।'},
-  deadline:30, deadlineLabel:{en:'CPGRAMS standard',hi:'CPGRAMS मानक'},
-  overdueNext:{en:'File an appeal on CPGRAMS using the same reference number, or write to the District Collector with a copy of your complaint.',hi:'उसी रेफ़रेंस नंबर से CPGRAMS पर अपील करें, या शिकायत की कॉपी के साथ ज़िलाधिकारी को लिखें।'}
+  submitTo:{en:'CSC district manager · State grievance portal · pgportal.gov.in',hi:'CSC ज़िला प्रबंधक · राज्य शिकायत पोर्टल · pgportal.gov.in'},
+  deadline:30, deadlineLabel:{en:'CPGRAMS',hi:'CPGRAMS'},
+  overdueNext:{en:'Appeal on CPGRAMS, or write to the District Collector',hi:'CPGRAMS पर अपील करें, या ज़िलाधिकारी को लिखें'},
+  placeEx:'CSC, Ward 4'
  },
  nrega:{
-  tag:{en:'MGNREGA wages',hi:'मनरेगा मज़दूरी'},
-  name:{en:'Get the wages you have earned',hi:'अपनी कमाई हुई मज़दूरी पाएँ'},
-  pitch:{en:'Know when payment is due, what to do when the thumbprint fails, and who must fix it.',hi:'जानें भुगतान कब आना चाहिए, अँगूठा न लगे तो क्या करें, और कौन ठीक करेगा।'},
-  evid:{en:'About 40% of surveyed workers made repeat visits because of biometric failures. Only 28% complained, and 94% of those complaints were spoken, not written. (Pack 4, Source 5)',hi:'सर्वे में लगभग 40% मज़दूरों को बायोमेट्रिक फ़ेल होने से बार-बार जाना पड़ा। सिर्फ़ 28% ने शिकायत की, और उनमें 94% शिकायतें मौखिक थीं। (पैक 4, स्रोत 5)'},
-  facts:[
-   {k:{en:'Wages due within',hi:'मज़दूरी इतने दिन में'},v:{en:'15 days',hi:'15 दिन'},n:{en:'After the muster roll (attendance sheet) closes.',hi:'मस्टर रोल (हाज़िरी) बंद होने के बाद।'},verify:true},
-   {k:{en:'If paid late',hi:'देर से भुगतान पर'},v:{en:'Compensation',hi:'मुआवज़ा'},n:{en:'The law provides delay compensation. Ask your Gram Rozgar Sevak.',hi:'क़ानून में देरी का मुआवज़ा है। ग्राम रोज़गार सेवक से पूछें।'},verify:true},
-   {k:{en:'Over 4 hours to collect',hi:'लेने में 4 घंटे से ज़्यादा'},v:'42%',n:{en:'Of surveyed Jharkhand workers, 2018. Check before you travel.',hi:'झारखंड के सर्वे में मज़दूर, 2018। निकलने से पहले जाँचें।'}}
-  ],
-  docs:[
-   {en:'Job card',hi:'जॉब कार्ड'},
-   {en:'Bank or post office passbook',hi:'बैंक या पोस्ट ऑफ़िस पासबुक'},
-   {en:'The ID your bank accepts at the counter',hi:'बैंक काउंटर पर मान्य पहचान पत्र'},
-   {en:'Dates you worked (write them down)',hi:'आपने किन तारीख़ों पर काम किया (लिखकर रखें)'},
-   {en:'Your own mobile, so payment SMS comes to you',hi:'अपना मोबाइल, ताकि भुगतान का SMS आपको आए'}
-  ],
-  steps:[
-   {en:'You finish work. Your attendance is entered in the muster roll.',hi:'काम पूरा होता है। हाज़िरी मस्टर रोल में दर्ज होती है।'},
-   {en:'The block office sends the payment order. Wages go to your bank or post office account.',hi:'ब्लॉक ऑफ़िस भुगतान आदेश भेजता है। मज़दूरी बैंक या डाकघर खाते में जाती है।'},
-   {en:'Before travelling, check the payment: ask the Gram Rozgar Sevak, or check your job card on the NREGA website.',hi:'निकलने से पहले भुगतान जाँचें: ग्राम रोज़गार सेवक से पूछें, या NREGA वेबसाइट पर जॉब कार्ड देखें।'},
-   {en:'Withdraw at the bank branch, a bank mitra (business correspondent), or the post office.',hi:'बैंक शाखा, बैंक मित्र (बिज़नेस कॉरेस्पोंडेंट) या डाकघर से निकालें।'},
-   {en:'Count the money and ask for a slip or passbook entry.',hi:'पैसे गिनें और पर्ची या पासबुक एंट्री माँगें।'}
-  ],
-  timeline:{en:'If 15 days have passed since the muster roll closed, your payment is late.',hi:'मस्टर रोल बंद होने के 15 दिन बाद भी भुगतान न आए तो वह देर से है।'},
+  color:'b-mint', ic:'cash',
+  tag:{en:'NREGA wages',hi:'नरेगा मज़दूरी'},
+  name:{en:'Get my wages',hi:'मेरी मज़दूरी'},
+  stat:{pct:40,color:'#2A4C8F',t:{en:'made repeat trips (thumbprint failed)',hi:'को बार-बार जाना पड़ा (अँगूठा नहीं लगा)'}},
+  docs:[['book',{en:'Job card',hi:'जॉब कार्ड'}],['bank',{en:'Passbook',hi:'पासबुक'}],['id',{en:'ID proof',hi:'पहचान पत्र'}],['cal',{en:'Days you worked',hi:'काम के दिन'}],['phone',{en:'Your mobile',hi:'अपना मोबाइल'}]],
+  steps:[['check',{en:'Work done',hi:'काम पूरा'}],['doc',{en:'Attendance recorded',hi:'हाज़िरी दर्ज'}],['building',{en:'Block sends payment',hi:'ब्लॉक भुगतान भेजता है'}],['search',{en:'Check before you go',hi:'जाने से पहले जाँचें'}],['bank',{en:'Withdraw',hi:'पैसे निकालें'}],['money',{en:'Count + take slip',hi:'गिनें + पर्ची लें'}]],
   issues:[
-   {id:'bio',label:{en:'Thumbprint / biometric failed',hi:'अँगूठा / बायोमेट्रिक नहीं लगा'},
-    means:{en:'The machine could not match your fingerprint. This often happens with worn fingers from manual work, a dirty scanner, or a weak network.',hi:'मशीन आपका अँगूठा मिला नहीं पाई। मेहनत के काम से घिसी उँगलियों, गंदे स्कैनर या कमज़ोर नेटवर्क से अक्सर ऐसा होता है।'},
-    fault:true,
-    tryNow:[{en:'Clean and dry your finger, then try a different finger.',hi:'उँगली साफ़ और सूखी करें, फिर दूसरी उँगली आज़माएँ।'},{en:'Ask if iris scan or mobile OTP can be used instead. Type the OTP yourself.',hi:'पूछें कि आँख (आइरिस) स्कैन या मोबाइल OTP चल सकता है। OTP ख़ुद टाइप करें।'},{en:'Go to the bank branch counter and withdraw with your passbook and a withdrawal slip.',hi:'बैंक शाखा काउंटर पर पासबुक और निकासी पर्ची से पैसे निकालें।'}],
-    who:[[{en:'Bank branch manager',hi:'बैंक शाखा प्रबंधक'},{en:'Can allow counter withdrawal without biometric',hi:'बिना बायोमेट्रिक काउंटर से निकासी की अनुमति दे सकते हैं'}],[{en:'Bank mitra',hi:'बैंक मित्र'},{en:'Can tell you if the network or machine is the problem',hi:'बता सकते हैं कि नेटवर्क या मशीन की दिक़्क़त है'}]],
-    esc:[{en:'Ask the branch manager in writing for a counter withdrawal.',hi:'शाखा प्रबंधक से लिखित में काउंटर निकासी माँगें।'},{en:'If refused, complain to the bank’s grievance cell or the RBI ombudsman (cms.rbi.org.in).',hi:'मना करें तो बैंक की शिकायत सेल या RBI लोकपाल (cms.rbi.org.in) से शिकायत करें।'}],escVerify:[1]},
-   {id:'notcome',label:{en:'Money has not arrived',hi:'पैसा नहीं आया'},
-    means:{en:'The payment may not have been sent yet, or it was sent and rejected because of an account problem.',hi:'भुगतान शायद अभी भेजा नहीं गया, या खाते की दिक़्क़त से वापस हो गया।'},
-    fault:true,
-    tryNow:[{en:'Count the days since the muster roll closed. More than 15 means it is late.',hi:'मस्टर रोल बंद होने से दिन गिनें। 15 से ज़्यादा यानी देर है।'},{en:'Ask the Gram Rozgar Sevak to check if the payment was "rejected" and why.',hi:'ग्राम रोज़गार सेवक से पूछें कि भुगतान "रिजेक्ट" तो नहीं हुआ, और क्यों।'},{en:'Do not pay anyone to "release" your wages.',hi:'मज़दूरी "छुड़वाने" के लिए किसी को पैसे न दें।'}],
-    who:[[{en:'Gram Rozgar Sevak',hi:'ग्राम रोज़गार सेवक'},{en:'Can see your payment status',hi:'आपका भुगतान स्टेटस देख सकते हैं'}],[{en:'Programme Officer, block office',hi:'कार्यक्रम अधिकारी, ब्लॉक ऑफ़िस'},{en:'Responsible for wage payment and complaints',hi:'मज़दूरी भुगतान और शिकायतों के ज़िम्मेदार'}]],
-    esc:[{en:'Give a written complaint to the Programme Officer at the block office. Ask for a dated receipt.',hi:'ब्लॉक ऑफ़िस में कार्यक्रम अधिकारी को लिखित शिकायत दें। तारीख़ वाली पावती माँगें।'},{en:'Call your state’s NREGA helpline.',hi:'अपने राज्य की नरेगा हेल्पलाइन पर कॉल करें।'},{en:'Raise it at the Gram Sabha or social audit.',hi:'ग्राम सभा या सोशल ऑडिट में उठाएँ।'}],escVerify:[1]},
-   {id:'rejected',label:{en:'Told payment was "rejected"',hi:'बताया कि भुगतान "रिजेक्ट" हुआ'},
-    means:{en:'Usually a mismatch between your name, account number or Aadhaar link and the records. The wages are still owed to you.',hi:'आम तौर पर नाम, खाता नंबर या आधार लिंक रिकॉर्ड से मेल नहीं खाता। मज़दूरी फिर भी आपकी बनती है।'},
-    fault:true,
-    tryNow:[{en:'Ask for the exact rejection reason in writing.',hi:'रिजेक्शन का सही कारण लिखित में माँगें।'},{en:'Check that your name is spelled the same on the job card and passbook.',hi:'जाँचें कि जॉब कार्ड और पासबुक में नाम की स्पेलिंग एक जैसी है।'},{en:'Ask the block office to correct the record and resend the payment.',hi:'ब्लॉक ऑफ़िस से रिकॉर्ड ठीक कर भुगतान दोबारा भेजने को कहें।'}],
-    who:[[{en:'Programme Officer, block office',hi:'कार्यक्रम अधिकारी, ब्लॉक ऑफ़िस'},{en:'Corrects records and regenerates payment',hi:'रिकॉर्ड ठीक कर भुगतान दोबारा भेजते हैं'}],[{en:'Your bank branch',hi:'आपकी बैंक शाखा'},{en:'Fixes account or linking errors',hi:'खाते या लिंक की ग़लती ठीक करती है'}]],
-    esc:[{en:'Written complaint to the Programme Officer.',hi:'कार्यक्रम अधिकारी को लिखित शिकायत।'},{en:'District Programme Coordinator if not fixed.',hi:'ठीक न हो तो ज़िला कार्यक्रम समन्वयक।'},{en:'CPGRAMS at pgportal.gov.in (Ministry of Rural Development).',hi:'pgportal.gov.in पर CPGRAMS (ग्रामीण विकास मंत्रालय)।'}],escVerify:[]},
-   {id:'sms',label:{en:'Got a confusing SMS',hi:'समझ न आने वाला SMS आया'},
-    means:{en:'Payment SMS often come in English with codes. Read only the amount, the date, and the last digits of the account.',hi:'भुगतान SMS अक्सर अंग्रेज़ी में कोड के साथ आते हैं। सिर्फ़ रक़म, तारीख़ और खाते के आख़िरी अंक पढ़ें।'},
-    fault:false,
-    tryNow:[{en:'"Credited" means money came in. "Debited" means money went out.',hi:'"Credited" यानी पैसा आया। "Debited" यानी पैसा गया।'},{en:'Never reply with an OTP or PIN. No real official asks for it by phone.',hi:'OTP या PIN कभी न भेजें। कोई असली अधिकारी फ़ोन पर इसे नहीं माँगता।'},{en:'Show the SMS at the bank counter if unsure.',hi:'शक हो तो बैंक काउंटर पर SMS दिखाएँ।'}],
-    who:[[{en:'Bank branch or bank mitra',hi:'बैंक शाखा या बैंक मित्र'},{en:'Can explain the transaction',hi:'लेन-देन समझा सकते हैं'}]],
-    esc:[{en:'If someone asked for your OTP, report it at cybercrime.gov.in or call 1930.',hi:'किसी ने OTP माँगा हो तो cybercrime.gov.in पर या 1930 पर रिपोर्ट करें।'}],escVerify:[]}
+   {id:'bio',ic:'finger',label:{en:'Thumbprint failed',hi:'अँगूठा नहीं लगा'},fault:true,
+    means:{en:'Worn fingers, dirty scanner or weak network.',hi:'घिसी उँगलियाँ, गंदा स्कैनर या कमज़ोर नेटवर्क।'},
+    tryNow:[['drop',{en:'Clean, dry, try another finger',hi:'साफ़-सूखी करके दूसरी उँगली'}],['eye',{en:'Ask for iris scan or OTP',hi:'आँख स्कैन या OTP माँगें'}],['bank',{en:'Use branch counter + passbook',hi:'शाखा काउंटर + पासबुक'}]],
+    who:[['bank',{en:'Branch manager',hi:'शाखा प्रबंधक'}],['officer',{en:'Bank mitra',hi:'बैंक मित्र'}]],
+    esc:[[{en:'Ask branch manager in writing',hi:'शाखा प्रबंधक से लिखित में माँगें'}],[{en:'RBI ombudsman: cms.rbi.org.in',hi:'RBI लोकपाल: cms.rbi.org.in'},1]]},
+   {id:'notcome',ic:'clock',label:{en:'Money not here',hi:'पैसा नहीं आया'},fault:true,
+    means:{en:'Over 15 days = late.',hi:'15 दिन से ज़्यादा = देर।'},
+    tryNow:[['cal',{en:'Count days since work ended',hi:'काम ख़त्म होने से दिन गिनें'}],['officer',{en:'Ask Rozgar Sevak: sent or rejected?',hi:'रोज़गार सेवक से पूछें: भेजा या रिजेक्ट?'}],['x',{en:'Never pay to “release” wages',hi:'“छुड़वाने” के पैसे कभी न दें'}]],
+    who:[['officer',{en:'Gram Rozgar Sevak',hi:'ग्राम रोज़गार सेवक'}],['building',{en:'Programme Officer',hi:'कार्यक्रम अधिकारी'}]],
+    esc:[[{en:'Written complaint at block office',hi:'ब्लॉक ऑफ़िस में लिखित शिकायत'}],[{en:'State NREGA helpline',hi:'राज्य नरेगा हेल्पलाइन'},1],[{en:'Gram Sabha / social audit',hi:'ग्राम सभा / सोशल ऑडिट'}]]},
+   {id:'rejected',ic:'x',label:{en:'“Rejected”',hi:'“रिजेक्ट”'},fault:true,
+    means:{en:'Name / account mismatch. Wages are still yours.',hi:'नाम / खाता मेल नहीं खाता। मज़दूरी फिर भी आपकी है।'},
+    tryNow:[['doc',{en:'Ask the reason in writing',hi:'कारण लिखित में माँगें'}],['book',{en:'Match name: job card = passbook',hi:'नाम मिलाएँ: जॉब कार्ड = पासबुक'}],['refresh',{en:'Ask to resend payment',hi:'भुगतान दोबारा भेजने को कहें'}]],
+    who:[['building',{en:'Programme Officer',hi:'कार्यक्रम अधिकारी'}],['bank',{en:'Your bank',hi:'आपका बैंक'}]],
+    esc:[[{en:'Programme Officer',hi:'कार्यक्रम अधिकारी'}],[{en:'District Programme Coordinator',hi:'ज़िला कार्यक्रम समन्वयक'}],[{en:'CPGRAMS: pgportal.gov.in',hi:'CPGRAMS: pgportal.gov.in'}]]},
+   {id:'sms',ic:'sms',label:{en:'Confusing SMS',hi:'उलझा SMS'},fault:false,
+    means:{en:'Credited = money in. Debited = money out.',hi:'Credited = पैसा आया। Debited = पैसा गया।'},
+    tryNow:[['money',{en:'Read only amount + date',hi:'सिर्फ़ रक़म + तारीख़ पढ़ें'}],['lock',{en:'Never reply with OTP or PIN',hi:'OTP या PIN कभी न भेजें'}],['bank',{en:'Show it at the bank',hi:'बैंक में दिखाएँ'}]],
+    who:[['bank',{en:'Bank / bank mitra',hi:'बैंक / बैंक मित्र'}]],
+    esc:[[{en:'OTP asked? Call 1930',hi:'OTP माँगा? 1930 पर कॉल करें'}]]}
   ],
-  submitTo:{en:'Programme Officer at the block office (ask for a dated receipt), your state NREGA helpline, or CPGRAMS at pgportal.gov.in.',hi:'ब्लॉक ऑफ़िस में कार्यक्रम अधिकारी (तारीख़ वाली पावती माँगें), राज्य नरेगा हेल्पलाइन, या pgportal.gov.in पर CPGRAMS।'},
-  deadline:15, deadlineLabel:{en:'NREGA wage deadline',hi:'नरेगा मज़दूरी समय-सीमा'},
-  overdueNext:{en:'Take your dated receipt to the District Programme Coordinator, ask about delay compensation, and file on CPGRAMS (Ministry of Rural Development).',hi:'तारीख़ वाली पावती लेकर ज़िला कार्यक्रम समन्वयक के पास जाएँ, देरी के मुआवज़े के बारे में पूछें, और CPGRAMS (ग्रामीण विकास मंत्रालय) पर दर्ज करें।'}
+  submitTo:{en:'Programme Officer, block office · State NREGA helpline · pgportal.gov.in',hi:'कार्यक्रम अधिकारी, ब्लॉक ऑफ़िस · राज्य नरेगा हेल्पलाइन · pgportal.gov.in'},
+  deadline:15, deadlineLabel:{en:'NREGA',hi:'नरेगा'},
+  overdueNext:{en:'Go to District Programme Coordinator + ask for delay compensation',hi:'ज़िला कार्यक्रम समन्वयक के पास जाएँ + देरी का मुआवज़ा माँगें'},
+  placeEx:'SBI, Manika block'
  }
 };
-
-const SOURCES=[
- {en:'Source 4 — Common Service Centres survey, Jharkhand (2018 data): fees, overcharging, revisits, complaint awareness.',hi:'स्रोत 4 — कॉमन सर्विस सेंटर सर्वे, झारखंड (2018 डेटा)।'},
- {en:'Source 5 — LibTech India, NREGA wage payments in 3 states (2018): travel time, biometric failures, complaints.',hi:'स्रोत 5 — लिबटेक इंडिया, 3 राज्यों में नरेगा मज़दूरी भुगतान (2018)।'},
- {en:'Source 2 — CPGRAMS monthly report, Aug 2025: 44-day appeal closure against a 30-day standard.',hi:'स्रोत 2 — CPGRAMS मासिक रिपोर्ट, अगस्त 2025।'},
- {en:'Source 3 — Telecom survey 2025: 48.4% of rural women own a mobile, so assisted use is built in.',hi:'स्रोत 3 — टेलीकॉम सर्वे 2025: 48.4% ग्रामीण महिलाओं के पास मोबाइल।'},
- {en:'Sources 6, 7, 9 — brokers, typists and helpers; OTP sharing; unexplained "try again later".',hi:'स्रोत 6, 7, 9 — बिचौलिए, टाइपिस्ट, OTP साझा करना।'}
-];
+const SOURCES=['Source 2 — CPGRAMS report, Aug 2025','Source 3 — Telecom survey 2025','Source 4 — CSC survey, Jharkhand (2018 data)','Source 5 — LibTech NREGA wages (2018)','Sources 6, 7, 9 — brokers, typists, digital verification'];
 
 const app=document.getElementById('app');
+
 /* ---------- Voice agent (hardcoded script) ---------- */
-const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg>';
 const VO={
  heroT:{en:'Talk to Saathi',hi:'साथी से बात करें'},
- heroP:{en:'Can’t read the screen easily? Speak in Hindi or English and Saathi will answer out loud.',hi:'स्क्रीन पढ़ने में दिक़्क़त है? हिंदी या अंग्रेज़ी में बोलिए, साथी बोलकर जवाब देगा।'},
- heroGo:{en:'Start talking →',hi:'बात शुरू करें →'},
- title:{en:'Saathi voice helper',hi:'साथी वॉइस हेल्पर'},
- tapSpeak:{en:'Tap the mic and speak',hi:'माइक दबाकर बोलिए'},
- listening:{en:'Listening… tap again when done',hi:'सुन रहा हूँ… बोलकर फिर दबाएँ'},
- speaking:{en:'Saathi is speaking',hi:'साथी बोल रहा है'},
- thinking:{en:'Thinking…',hi:'सोच रहा हूँ…'},
- noMic:{en:'Voice input isn’t available in this browser. Type below or tap a suggestion.',hi:'इस ब्राउज़र में आवाज़ से इनपुट नहीं है। नीचे लिखें या सुझाव पर टैप करें।'},
- micDenied:{en:'Microphone is off for this page. Type below or tap a suggestion.',hi:'इस पेज के लिए माइक बंद है। नीचे लिखें या सुझाव पर टैप करें।'},
- voiceOn:{en:'Voice reply: on',hi:'बोलकर जवाब: चालू'},
- voiceOff:{en:'Voice reply: off',hi:'बोलकर जवाब: बंद'},
- stop:{en:'Stop speaking',hi:'बोलना रोकें'},
- demo:{en:'Play a sample call',hi:'नमूना कॉल चलाएँ'},
- restart:{en:'Start over',hi:'फिर से शुरू'},
- typeHere:{en:'Or type here…',hi:'या यहाँ लिखें…'},
- send:{en:'Send',hi:'भेजें'},
- you:{en:'You',hi:'आप'},
- saathi:{en:'Saathi',hi:'साथी'},
- tryS:{en:'Try saying',hi:'ऐसे बोलकर देखें'},
- openForm:{en:'Open complaint form',hi:'शिकायत फ़ॉर्म खोलें'},
- note:{en:'Prototype: answers are pre-written for common situations, not live AI. Saathi never asks for OTP, PIN or Aadhaar number.',hi:'प्रोटोटाइप: जवाब आम स्थितियों के लिए पहले से लिखे गए हैं, यह लाइव AI नहीं है। साथी कभी OTP, PIN या आधार नंबर नहीं माँगता।'}
+ heroSub:{en:'Speak Hindi or English',hi:'हिंदी या अंग्रेज़ी में बोलें'},
+ tapSpeak:{en:'Tap the mic and speak',hi:'माइक दबाएँ और बोलें'},
+ listening:{en:'Listening…',hi:'सुन रहा हूँ…'},
+ speaking:{en:'Saathi is talking',hi:'साथी बोल रहा है'},
+ noMic:{en:'No mic here. Type or tap below.',hi:'यहाँ माइक नहीं। नीचे लिखें या टैप करें।'},
+ micDenied:{en:'Mic is off. Type or tap below.',hi:'माइक बंद है। नीचे लिखें या टैप करें।'},
+ voiceOn:{en:'Sound on',hi:'आवाज़ चालू'},
+ voiceOff:{en:'Sound off',hi:'आवाज़ बंद'},
+ stop:{en:'Stop',hi:'रोकें'},
+ demo:{en:'Sample call',hi:'नमूना कॉल'},
+ restart:{en:'Restart',hi:'फिर से'},
+ typeHere:{en:'Type here…',hi:'यहाँ लिखें…'},
+ openForm:{en:'Open my letter',hi:'मेरा पत्र खोलें'},
+ note:{en:'Pre-written answers, not live AI. Saathi never asks for OTP, PIN or Aadhaar.',hi:'पहले से लिखे जवाब, लाइव AI नहीं। साथी कभी OTP, PIN या आधार नहीं माँगता।'}
 };
 const SAY={
  greet:{en:'Namaste. I am Saathi. I can help with NREGA wages, certificates at a CSC, and complaints. Tell me, what happened?',hi:'नमस्ते। मैं साथी हूँ। मैं नरेगा मज़दूरी, CSC पर प्रमाण-पत्र और शिकायत में मदद कर सकता हूँ। बताइए, क्या हुआ?'},
@@ -384,7 +437,7 @@ const SAY={
  over:{en:'You should pay only the fee on the official rate list. Ask for a receipt for the full amount you paid. The CSC district manager handles complaints against operators. Do you want to make a written complaint now?',hi:'आपको सिर्फ़ सरकारी रेट लिस्ट वाली फ़ीस देनी है। जितना दिया, उसकी पूरी रसीद माँगिए। ऑपरेटर की शिकायत CSC ज़िला प्रबंधक सुनते हैं। क्या आप अभी लिखित शिकायत करना चाहते हैं?'},
  cStart:{en:'Okay, let’s write it down. Where did this happen? For example, the CSC in your ward, or the bank branch.',hi:'ठीक है, इसे लिख लेते हैं। यह कहाँ हुआ? जैसे, आपके वार्ड का CSC, या बैंक शाखा।'},
  cWhat:{en:p=>`Got it: ${p}. Now tell me in one line what happened.`,hi:p=>`समझ गया: ${p}। अब एक लाइन में बताइए कि क्या हुआ।`},
- cDone:{en:(d,p,w)=>`I have written your complaint: on ${d}, at ${p}, ${w}. Open the complaint form to copy it and see where to submit it. Ask for a dated receipt when you hand it in.`,hi:(d,p,w)=>`मैंने आपकी शिकायत लिख ली है: ${d} को, ${p} पर, ${w}। शिकायत फ़ॉर्म खोलकर इसे कॉपी कीजिए और देखिए कहाँ जमा करनी है। जमा करते समय तारीख़ वाली पावती ज़रूर लीजिए।`},
+ cDone:{en:(d,p,w)=>`I have written your complaint: on ${d}, at ${p}, ${w}. Open your letter to copy it and see where to submit it. Ask for a dated receipt when you hand it in.`,hi:(d,p,w)=>`मैंने आपकी शिकायत लिख ली है: ${d} को, ${p} पर, ${w}। अपना पत्र खोलकर इसे कॉपी कीजिए और देखिए कहाँ जमा करना है। जमा करते समय तारीख़ वाली पावती ज़रूर लीजिए।`},
  status:{en:'For a certificate, check the application number on your receipt at the e-District portal or any CSC. For wages, your Gram Rozgar Sevak can see whether the payment was sent.',hi:'प्रमाण-पत्र के लिए रसीद पर लिखे आवेदन नंबर से ई-डिस्ट्रिक्ट पोर्टल या किसी भी CSC पर स्टेटस देखिए। मज़दूरी के लिए ग्राम रोज़गार सेवक देख सकते हैं कि भुगतान भेजा गया या नहीं।'},
  rejected:{en:'Rejected usually means your name, account number or Aadhaar link does not match the records. The wages are still yours. Ask the block office for the reason in writing and ask them to resend the payment.',hi:'रिजेक्ट का मतलब आम तौर पर यह है कि आपका नाम, खाता नंबर या आधार लिंक रिकॉर्ड से मेल नहीं खाता। मज़दूरी फिर भी आपकी है। ब्लॉक ऑफ़िस से कारण लिखित में माँगिए और भुगतान दोबारा भेजने को कहिए।'},
  human:{en:'You can talk to a person. For wages, go to the Programme Officer at the block office. For a CSC, call the CSC helpline, 1800 121 3468. For any department, use CPGRAMS at pgportal dot gov dot in.',hi:'आप किसी इंसान से बात कर सकते हैं। मज़दूरी के लिए ब्लॉक ऑफ़िस में कार्यक्रम अधिकारी से मिलिए। CSC के लिए CSC हेल्पलाइन 1800 121 3468 पर कॉल कीजिए। किसी भी विभाग के लिए pgportal.gov.in पर CPGRAMS इस्तेमाल कीजिए।'},
@@ -395,17 +448,18 @@ const SAY={
  miss2:{en:'Sorry, I’m still not getting it. ',hi:'माफ़ कीजिए, मैं अब भी नहीं समझ पा रहा। '}
 };
 const SUG={
- wage:{en:'My wages haven’t come',hi:'मेरी मज़दूरी नहीं आई'},
- thumb:{en:'My thumbprint failed',hi:'मेरा अँगूठा नहीं लगा'},
- cert:{en:'I need an income certificate',hi:'मुझे आय प्रमाण-पत्र चाहिए'},
- over:{en:'The operator asked for extra money',hi:'ऑपरेटर ने ज़्यादा पैसे माँगे'},
- complaint:{en:'I want to make a complaint',hi:'मुझे शिकायत करनी है'},
- human:{en:'I want to talk to a person',hi:'मुझे किसी इंसान से बात करनी है'},
- rejected:{en:'They said payment was rejected',hi:'बोले भुगतान रिजेक्ट हुआ'},
- status:{en:'How do I check status?',hi:'स्टेटस कैसे देखूँ?'},
- yes:{en:'Yes',hi:'हाँ'}, no:{en:'No',hi:'नहीं'},
- d20:{en:'20 days',hi:'20 दिन'}, d7:{en:'7 days',hi:'7 दिन'}
+ wage:['cash',{en:'Wages not come',hi:'मज़दूरी नहीं आई'}],
+ thumb:['finger',{en:'Thumbprint failed',hi:'अँगूठा नहीं लगा'}],
+ cert:['doc',{en:'Income certificate',hi:'आय प्रमाण-पत्र'}],
+ over:['rupee',{en:'Asked extra money',hi:'ज़्यादा पैसे माँगे'}],
+ complaint:['mega',{en:'Make a complaint',hi:'शिकायत करनी है'}],
+ human:['officer',{en:'Talk to a person',hi:'इंसान से बात'}],
+ rejected:['x',{en:'Payment rejected',hi:'भुगतान रिजेक्ट'}],
+ status:['search',{en:'Check status',hi:'स्टेटस देखें'}],
+ yes:['check',{en:'Yes',hi:'हाँ'}], no:['x',{en:'No',hi:'नहीं'}],
+ d20:['cal',{en:'20 days',hi:'20 दिन'}], d7:['cal',{en:'7 days',hi:'7 दिन'}]
 };
+const SUGSAY={wage:{en:'My wages haven’t come',hi:'मेरी मज़दूरी नहीं आई'},thumb:{en:'My thumbprint failed',hi:'मेरा अँगूठा नहीं लगा'},cert:{en:'I need an income certificate',hi:'मुझे आय प्रमाण-पत्र चाहिए'},over:{en:'The operator asked for extra money',hi:'ऑपरेटर ने ज़्यादा पैसे माँगे'},complaint:{en:'I want to make a complaint',hi:'मुझे शिकायत करनी है'},human:{en:'I want to talk to a person',hi:'मुझे किसी इंसान से बात करनी है'},rejected:{en:'They said payment was rejected',hi:'बोले भुगतान रिजेक्ट हुआ'},status:{en:'How do I check status?',hi:'स्टेटस कैसे देखूँ?'}};
 const KW={
  otp:['otp','ओटीपी','pin ','पिन','aadhaar number','aadhar number','आधार नंबर','password','पासवर्ड'],
  yes:[' yes',' haan',' han ',' ha ',' हाँ',' हां',' जी',' ok',' sure',' ठीक'],
@@ -423,14 +477,13 @@ const KW={
 };
 const NUMW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,fifteen:15,twenty:20,'twenty five':25,thirty:30,forty:40,
  'एक':1,'दो':2,'तीन':3,'चार':4,'पाँच':5,'पांच':5,'छह':6,'सात':7,'आठ':8,'नौ':9,'दस':10,'बारह':12,'पंद्रह':15,'बीस':20,'पच्चीस':25,'तीस':30,'चालीस':40,'महीना':30,'महीने':30,'month':30};
-let convo=[], vctx={pending:null,offer:null,svc:null,misses:0,place:'',what:'',paid:''};
+let convo=[], vctx={}, vChips=[];
 let vState='idle', voiceOn=store.get('ss_voice',true), demoRun=false, micMsg='';
-let tts=null, dict=null, ttsBlocked=false, dictBuf='';
+let tts=null, dict=null, ttsBlocked=false, dictBuf='', rec=null;
 const toAscii=s=>s.replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d));
 function has(t,list){return list.some(k=>t.includes(k))}
 function parseNum(t){const m=toAscii(t).match(/\d+/);if(m)return +m[0];let best=null,len=0;for(const[k,v] of Object.entries(NUMW)){if(t.includes(k)&&k.length>len){best=v;len=k.length}}return best}
 function vReset(){convo=[{who:'agent',text:L(SAY.greet)}];vctx={pending:null,offer:null,svc:null,misses:0,place:'',what:'',paid:''};vChips=['wage','thumb','cert','complaint']}
-let vChips=['wage','thumb','cert','complaint'];
 function reply(text,chips,opts={}){
   convo.push({who:'agent',text,warn:!!opts.warn,form:!!opts.form});vChips=chips||[];
   if(view==='voice')renderVoice();
@@ -438,19 +491,17 @@ function reply(text,chips,opts={}){
 }
 function route(raw){
   const t=' '+raw.toLowerCase().trim()+' ';
-  if(has(t,KW.otp)||(vctx.pending!=='what'&&/\d{4,}/.test(toAscii(t).replace(/[\s-]/g,'')))){
-    return reply(L(SAY.otp),['wage','thumb','human'],{warn:true});
-  }
+  if(has(t,KW.otp)||(vctx.pending!=='what'&&/\d{4,}/.test(toAscii(t).replace(/[\s-]/g,'')))) return reply(L(SAY.otp),['wage','thumb','human'],{warn:true});
   if(vctx.pending==='days'){
     const n=parseNum(t);
-    if(n==null){return reply(L(SAY.daysUnknown),['d20','d7'])}
+    if(n==null)return reply(L(SAY.daysUnknown),['d20','d7']);
     vctx.pending=null;
     if(n>15){vctx.offer='complaint';vctx.what=lang==='hi'?`काम ख़त्म होने के ${n} दिन बाद भी मज़दूरी नहीं आई`:`my wages have not come ${n} days after the work ended`;return reply(SAY.daysLate[lang](n),['yes','no'])}
     return reply(SAY.daysOk[lang](n),['thumb','status','human']);
   }
   if(vctx.pending==='place'){vctx.place=raw.trim();vctx.pending='what';return reply(SAY.cWhat[lang](vctx.place),[])}
   if(vctx.pending==='what'){
-    vctx.what=raw.trim();vctx.pending=null;const n=parseNum(t);if(n&&has(t,['₹','rupee','रुपये','रुपए','rs'])||n&&has(t,KW.over))vctx.paid=String(n);
+    vctx.what=raw.trim();vctx.pending=null;const n=parseNum(t);if(n&&(has(t,['₹','rupee','रुपये','रुपए','rs'])||has(t,KW.over)))vctx.paid=String(n);
     return finishComplaint();
   }
   if(vctx.offer&&has(t,KW.yes)&&!has(t,KW.no)){vctx.offer=null;return startComplaint()}
@@ -472,7 +523,7 @@ function route(raw){
 function startComplaint(){vctx.pending='place';vctx.offer=null;return reply(L(SAY.cStart),[])}
 function finishComplaint(){
   const d=new Date().toISOString().slice(0,10), s=vctx.svc||'csc';
-  const issueId=s==='csc'?(vctx.paid||/ज़्यादा|ज्यादा|extra|more|fee|फ़ीस/i.test(vctx.what)?'over':'nostat'):(/thumb|finger|अँगूठा|अंगूठा|biometric/i.test(vctx.what)?'bio':'notcome');
+  const issueId=s==='csc'?((vctx.paid||/ज़्यादा|ज्यादा|extra|more|fee|फ़ीस/i.test(vctx.what))?'over':'nostat'):(/thumb|finger|अँगूठा|अंगूठा|biometric/i.test(vctx.what)?'bio':'notcome');
   store.set('ss_draft_'+s,{date:d,place:vctx.place,issue:issueId,paid:vctx.paid,detail:vctx.what});
   vctx.formSvc=s;
   return reply(SAY.cDone[lang](d,vctx.place,vctx.what),['human'],{form:true});
@@ -492,15 +543,14 @@ function speak(text){
   }
   return Promise.resolve();
 }
-function stopSpeaking(){try{tts&&tts.stop().catch(()=>{})}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}vState='idle';vRefreshState()}
+function stopSpeaking(){try{tts&&tts.stop().catch(()=>{})}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(vState==='speaking')vState='idle';vRefreshState()}
 function vRefreshState(){
-  const el=document.getElementById('vstate');if(!el)return;
-  el.className='vstate '+vState;
-  el.querySelector('span:last-child').textContent=vState==='listening'?L(VO.listening):vState==='speaking'?L(VO.speaking):(micMsg||L(VO.tapSpeak));
-  const m=document.getElementById('mic');if(m){m.classList.toggle('on',vState==='listening');m.setAttribute('aria-pressed',vState==='listening')}
-  const st=document.getElementById('vstop');if(st)st.hidden=vState!=='speaking';
+  const st=document.getElementById('vstage');if(!st)return;
+  st.classList.toggle('speaking',vState==='speaking');st.classList.toggle('listening',vState==='listening');
+  document.getElementById('vstate').textContent=vState==='listening'?L(VO.listening):vState==='speaking'?L(VO.speaking):(micMsg||L(VO.tapSpeak));
+  const m=document.getElementById('mic');m.classList.toggle('on',vState==='listening');m.setAttribute('aria-pressed',vState==='listening');
+  document.getElementById('vstop').hidden=vState!=='speaking';
 }
-let rec=null;
 function browserListen(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return false;
   if(rec){try{rec.stop()}catch(e){}return true}
@@ -511,7 +561,7 @@ function browserListen(){
     rec.onstart=()=>{vState='listening';micMsg='';vRefreshState()};
     rec.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)finalText+=r[0].transcript;else interim+=r[0].transcript}
       const p=document.getElementById('partial');if(p)p.textContent=(finalText+' '+interim).trim()};
-    rec.onerror=ev=>{micMsg=ev.error==='not-allowed'||ev.error==='service-not-allowed'?L(VO.micDenied):'';};
+    rec.onerror=ev=>{micMsg=ev.error==='not-allowed'||ev.error==='service-not-allowed'?L(VO.micDenied):''};
     rec.onend=()=>{rec=null;vState='idle';const p=document.getElementById('partial');if(p)p.textContent='';vRefreshState();if(finalText.trim())userSays(finalText.trim())};
     rec.start();return true;
   }catch(e){rec=null;return false}
@@ -521,9 +571,8 @@ function micClick(){
   if(dict.active()){dict.stop().catch(()=>{});return}
   stopSpeaking();dictBuf='';
   dict.start({language:lang==='hi'?'hi':'en'}).catch(e=>{
-    if(e&&e.code==='unavailable'&&lang==='hi'){micMsg=L(VO.noMic)}
-    else if(e&&(e.code==='not_granted')){micMsg=L(VO.micDenied);dict=null}
-    else if(e&&e.code==='unavailable'){micMsg=L(VO.noMic);dict=null}
+    if(e&&e.code==='not_granted'){micMsg=L(VO.micDenied);dict=null}
+    else if(e&&e.code==='unavailable'){micMsg=L(VO.noMic);if(lang!=='hi')dict=null}
     vRefreshState();
   });
 }
@@ -532,11 +581,11 @@ function hookDictation(d){
   d.onPartial(({text})=>{const p=document.getElementById('partial');if(p)p.textContent=text});
   d.onFinal(({text})=>{dictBuf+=text;const p=document.getElementById('partial');if(p)p.textContent=dictBuf.trim()});
   d.onState(({state})=>{
-    vState=state==='listening'||state==='starting'?'listening':'idle';vRefreshState();
+    vState=(state==='listening'||state==='starting')?'listening':(vState==='speaking'?'speaking':'idle');vRefreshState();
     if(state==='idle'){const said=dictBuf.trim();dictBuf='';const p=document.getElementById('partial');if(p)p.textContent='';if(said)userSays(said)}
   });
 }
-function hookTts(t){tts=t;t.onState(({state})=>{vState=state==='speaking'||state==='starting'?'speaking':(vState==='listening'?'listening':'idle');vRefreshState()})}
+function hookTts(t){tts=t;t.onState(({state})=>{vState=(state==='speaking'||state==='starting')?'speaking':(vState==='listening'?'listening':'idle');vRefreshState()})}
 try{const c=window.claude;if(c&&c.use){c.use('tts').then(t=>{if(t)hookTts(t)}).catch(()=>{});c.use('dictation').then(d=>{if(d)hookDictation(d)}).catch(()=>{})}}catch(e){}
 const DEMO={en:['Hello','My wages haven’t come','25 days','Yes','SBI branch, Manika block','The money has not come 25 days after the work ended'],
  hi:['नमस्ते','मेरी मज़दूरी नहीं आई','पच्चीस दिन','हाँ','SBI शाखा, मनिका ब्लॉक','काम ख़त्म होने के 25 दिन बाद भी पैसा नहीं आया']};
@@ -547,174 +596,204 @@ async function runDemo(){
   demoRun=false;if(view==='voice')renderVoice();
 }
 function renderVoice(){
-  const chipsHtml=vChips.map(k=>`<button class="chip" type="button" data-say="${k}">${esc(L(SUG[k]))}</button>`).join('');
-  app.innerHTML=`<button class="back" type="button" data-act="home">${L(UI.back)}</button>
-  <section class="vpanel">
-    <h1>${L(VO.title)}</h1>
-    <button class="mic" id="mic" type="button" aria-label="${esc(L(VO.tapSpeak))}" aria-pressed="false">${MIC}</button>
-    <div class="vstate" id="vstate" aria-live="polite"><span class="dot"></span><span></span></div>
+  app.innerHTML=`<button class="back" type="button" data-act="home">${I('back')}${L(UI.back)}</button>
+  <section class="vstage" id="vstage">
+    ${AV()}
+    <h1>${L(VO.heroT)}</h1>
+    <button class="mic stk" id="mic" type="button" aria-label="${esc(L(VO.tapSpeak))}" aria-pressed="false">${MIC}</button>
+    <div class="vstate" id="vstate" aria-live="polite"></div>
     <div class="partial" id="partial"></div>
     <div class="vtools">
-      <button class="small" type="button" id="vspk" aria-pressed="${voiceOn}">${L(voiceOn?VO.voiceOn:VO.voiceOff)}</button>
-      <button class="small" type="button" id="vstop" hidden>${L(VO.stop)}</button>
-      <button class="small" type="button" id="vdemo">${L(VO.demo)}</button>
-      <button class="small" type="button" id="vreset">${L(VO.restart)}</button>
+      <button class="stk ico b-butter" type="button" id="vspk" aria-pressed="${voiceOn}">${I(voiceOn?'speaker':'mute')}${L(voiceOn?VO.voiceOn:VO.voiceOff)}</button>
+      <button class="stk ico b-rose" type="button" id="vstop" hidden>${I('stop')}${L(VO.stop)}</button>
+      <button class="stk ico b-mint" type="button" id="vdemo">${I('play')}${L(VO.demo)}</button>
+      <button class="stk ico" type="button" id="vreset">${I('refresh')}${L(VO.restart)}</button>
     </div>
   </section>
-  <section class="card">
-    <div class="convo" id="convo" aria-live="polite">${convo.map(m=>`<div class="msg ${m.who}${m.warn?' warn':''}"><span class="who">${L(m.who==='agent'?VO.saathi:VO.you)}</span>${esc(m.text)}${m.form?`<div class="act"><button class="btn" type="button" data-openform="1">${L(VO.openForm)} →</button></div>`:''}</div>`).join('')}</div>
-    ${chipsHtml?`<div><p class="vnote">${L(VO.tryS)}:</p><div class="sugg">${chipsHtml}</div></div>`:''}
-    <form class="typebar" id="vform"><input type="text" id="vtext" placeholder="${esc(L(VO.typeHere))}" autocomplete="off"><button class="btn" type="submit">${L(VO.send)}</button></form>
-    <p class="vnote">${L(VO.note)}</p>
-  </section>${footer()}`;
+  <section class="panel">
+    <div class="convo" id="convo" aria-live="polite">${convo.map(m=>`<div class="msg ${m.who}${m.warn?' warn':''}">${m.who==='agent'?AV():''}<div class="tx">${esc(m.text)}${m.form?`<div class="act"><button class="stk btn b-mint" type="button" data-openform="1">${I('pen')}${L(VO.openForm)}</button></div>`:''}</div></div>`).join('')}</div>
+    ${vChips.length?`<div class="sugg">${vChips.map(k=>`<button class="stk chip b-blue" type="button" data-say="${k}">${I(SUG[k][0])}${esc(L(SUG[k][1]))}</button>`).join('')}</div>`:''}
+    <form class="typebar" id="vform"><input type="text" id="vtext" placeholder="${esc(L(VO.typeHere))}" autocomplete="off" aria-label="${esc(L(VO.typeHere))}"><button class="stk btn" type="submit" aria-label="Send">${I('send')}</button></form>
+    <p class="fine">${I('shield')} ${L(VO.note)}</p>
+  </section>`;
   const c=document.getElementById('convo');c.scrollTop=c.scrollHeight;
   vRefreshState();
 }
-app.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.act==='voice'){view='voice';if(!convo.length)vReset();render();window.scrollTo(0,0);return}
-  if(view!=='voice')return;
-  if(b.id==='mic'){micClick();return}
-  if(b.dataset.say){demoRun=false;userSays(L(SUG[b.dataset.say]));return}
-  if(b.id==='vspk'){voiceOn=!voiceOn;store.set('ss_voice',voiceOn);if(!voiceOn)stopSpeaking();renderVoice();return}
-  if(b.id==='vstop'){stopSpeaking();return}
-  if(b.id==='vdemo'){runDemo();return}
-  if(b.id==='vreset'){demoRun=false;stopSpeaking();vReset();renderVoice();return}
-  if(b.dataset.openform){svcId=vctx.formSvc||'csc';view='svc';tab='record';stopSpeaking();render();window.scrollTo(0,0);return}
-});
-app.addEventListener('submit',e=>{
-  if(e.target.id!=='vform')return;e.preventDefault();e.stopImmediatePropagation();
-  const i=document.getElementById('vtext');const v=i.value;i.value='';demoRun=false;userSays(v);
-},true);
 
+/* ---------- pages ---------- */
 function chrome(){
   document.documentElement.lang=lang;
-  document.getElementById('tagline').textContent=L(UI.tagline);
-  document.getElementById('assist-btn').textContent=L(UI.assist);
-  document.getElementById('assist-btn').setAttribute('aria-pressed',assist);
-  document.getElementById('lang-en').setAttribute('aria-pressed',lang==='en');
-  document.getElementById('lang-hi').setAttribute('aria-pressed',lang==='hi');
+  document.getElementById('brand-av').innerHTML=AV();
+  document.getElementById('lang-btn').innerHTML=I('globe')+(lang==='en'?'हिंदी':'English');
+  const ab=document.getElementById('assist-btn');ab.innerHTML=I('heart')+L(UI.assist);ab.setAttribute('aria-pressed',assist);
   document.body.classList.toggle('assist',assist);
 }
 function footer(){
-  return `<section class="card guard"><h3>${L(UI.guardH)}</h3><ul><li>${L(UI.g1)}</li><li>${L(UI.g2)}</li><li>${L(UI.g3)}</li></ul><p>${L(UI.proto)}</p>
-  <details><summary>${L(UI.srcH)}</summary><ul class="srcs">${SOURCES.map(s=>`<li>${L(s)}</li>`).join('')}</ul><p class="srcs">Research Pack 4: Better governance (2 Nov 2026).</p></details></section>`;
+  return `<section class="guards">
+    <div class="guard"><span class="badge b-rose no">${I('lock')}</span>${L(UI.g1)}</div>
+    <div class="guard"><span class="badge b-lilac">${I('building')}</span>${L(UI.g2)}</div>
+    <div class="guard"><span class="badge b-mint">${I('phone')}</span>${L(UI.g3)}</div>
+  </section>
+  <p class="fine">${L(UI.proto)}</p>
+  <details class="src"><summary>${L(UI.srcH)}</summary><ul>${SOURCES.map(s=>`<li>${s}</li>`).join('')}</ul></details>`;
 }
 function render(){
   chrome();
   if(view==='voice'){renderVoice();return}
   if(view==='home'){
-    app.innerHTML=`<section style="display:grid;gap:8px"><h1>${L(UI.homeH)}</h1><p class="lede">${L(UI.homeP)}</p></section>
-    <button class="vhero" type="button" data-act="voice"><span class="ic">${MIC}</span><span style="display:grid;gap:4px;min-width:0"><h2>${L(VO.heroT)}</h2><span>${L(VO.heroP)}</span><span class="go">${L(VO.heroGo)}</span></span></button>
-    <div class="svc-grid">${Object.entries(SERVICES).map(([id,s])=>`<button class="svc" type="button" data-svc="${id}">
-      <span class="tag">${L(s.tag)}</span><h2>${L(s.name)}</h2><p>${L(s.pitch)}</p><p class="evid">${L(s.evid)}</p><span class="go">${L(UI.open)}</span></button>`).join('')}</div>${footer()}`;
+    app.innerHTML=`<div class="hello">${AV()}<div class="bubble">${L(UI.hi)}</div></div>
+    <button class="stk talk b-blue" type="button" data-act="voice"><span class="big">${MIC}</span><span style="display:grid;gap:2px;min-width:0"><h2>${L(VO.heroT)}</h2><span class="sub">${L(VO.heroSub)}</span></span><span style="margin-left:auto">${I('arrow')}</span></button>
+    <div class="tiles">${Object.entries(SERVICES).map(([id,s])=>`<button class="stk tile ${s.color}" type="button" data-svc="${id}">
+      <span class="top"><span class="badge">${I(s.ic)}</span><h2>${L(s.tag)}</h2></span>
+      <span class="stat">${RING(s.stat.pct,s.stat.color)}<span>${L(s.stat.t)}</span></span>
+      <span class="go">${L(UI.open)} ${I('arrow')}</span></button>`).join('')}</div>
+    ${footer()}`;
     return;
   }
   const s=SERVICES[svcId];
-  let body='';
-  if(tab==='before') body=renderBefore(s);
-  if(tab==='wrong') body=renderWrong(s);
-  if(tab==='record') body=renderRecord(s);
-  app.innerHTML=`<button class="back" type="button" data-act="home">${L(UI.back)}</button>
-  <section style="display:grid;gap:4px"><span class="tag" style="font-size:.8rem;font-weight:600;color:var(--jade);text-transform:uppercase;letter-spacing:.06em">${L(s.tag)}</span><h1>${L(s.name)}</h1></section>
-  <div class="tabs" role="tablist">${[['before',UI.tBefore],['wrong',UI.tWrong],['record',UI.tRecord]].map(([k,l])=>`<button class="tab" role="tab" type="button" data-tab="${k}" aria-selected="${tab===k}">${L(l)}</button>`).join('')}</div>
+  const body=tab==='before'?renderBefore(s):tab==='wrong'?renderWrong(s):renderRecord(s);
+  app.innerHTML=`<button class="back" type="button" data-act="home">${I('back')}${L(UI.back)}</button>
+  <div class="shead"><span class="badge ${s.color}">${I(s.ic)}</span><h1>${L(s.name)}</h1></div>
+  <div class="tabs" role="tablist">${[['before','check',UI.tBefore,'b-blue'],['wrong','warn',UI.tWrong,'b-rose'],['record','mega',UI.tRecord,'b-lilac']].map(([k,ic,l,c])=>`<button class="stk tab ${c}" role="tab" type="button" data-tab="${k}" aria-selected="${tab===k}">${I(ic)}${L(l)}</button>`).join('')}</div>
+  <p class="assist-note">${I('heart')}${L(UI.aNote)}</p>
   ${body}${footer()}`;
 }
+function infographic(){
+  if(svcId==='csc'){
+    return `<section class="panel"><div class="ph">${I('rupee')}<h2>${L(UI.fee)}</h2>${VER()}</div>
+    <div class="bars">
+      <div class="barrow"><span>${lang==='hi'?'सरकारी':'Official'}</span><div class="bar b-mint" style="width:30%">₹30</div></div>
+      <div class="barrow"><span>${lang==='hi'?'लोगों ने दिए':'People paid'}</span><div class="bar b-rose" style="width:100%">₹101</div></div>
+    </div>
+    <div class="stats">
+      <div class="mini">${RING(22,'#1F7A46')}${lang==='hi'?'ने ही रेट लिस्ट देखी':'saw the rate list'}</div>
+      <div class="mini">${RING(37,'#C2410C')}${lang==='hi'?'को दोबारा आना पड़ा':'had to come back'}</div>
+    </div></section>`;
+  }
+  return `<section class="panel"><div class="ph">${I('clock')}<h2>${lang==='hi'?'पैसा कब आना चाहिए':'When money is due'}</h2>${VER()}</div>
+  <div class="tl">
+    <div class="pt"><span class="badge b-mint">${I('check')}</span><b>${lang==='hi'?'दिन 0':'Day 0'}</b>${lang==='hi'?'काम ख़त्म':'Work ends'}</div>
+    <div class="pt"><span class="badge b-blue">${I('building')}</span><b>…</b>${lang==='hi'?'भुगतान भेजा':'Payment sent'}</div>
+    <div class="pt"><span class="badge b-butter">${I('cash')}</span><b>${lang==='hi'?'दिन 15':'Day 15'}</b>${lang==='hi'?'खाते में':'In account'}</div>
+    <div class="pt"><span class="badge b-rose">${I('warn')}</span><b>15+</b>${lang==='hi'?'देर = शिकायत':'Late = complain'}</div>
+  </div>
+  <div class="stats">
+    <div class="mini">${RING(40,'#2A4C8F')}${lang==='hi'?'बार-बार गए (अँगूठा)':'repeat trips (thumb)'}</div>
+    <div class="mini">${RING(42,'#C2410C')}${lang==='hi'?'4+ घंटे लगे (झारखंड)':'took 4+ hours (Jharkhand)'}</div>
+  </div></section>`;
+}
 function renderBefore(s){
-  const ck=store.get('ss_ck_'+svcId,{});
-  const opText=[L(s.name),'',L(UI.docs)+':',...s.docs.map(d=>'• '+L(d)),'',s.facts[0].k[lang]+': '+(L(s.facts[0].v))].join('\n');
-  return `<p class="assist-note">${L(UI.aNoteBefore)}</p>
-  <div class="facts">${s.facts.map(f=>`<div class="fact"><span class="k">${L(f.k)} ${f.verify?V():''}</span><span class="v">${esc(L(f.v))}</span><span class="n">${L(f.n)}</span></div>`).join('')}</div>
-  <section class="card"><h2>${L(UI.docs)}</h2><div>${s.docs.map((d,i)=>`<label class="check ${ck[i]?'done':''}"><input type="checkbox" id="ck-${svcId}-${i}" data-ck="${i}" ${ck[i]?'checked':''}><span>${L(d)}</span></label>`).join('')}</div></section>
-  <section class="card"><h2>${L(UI.steps)}</h2><ol class="steps">${s.steps.map(x=>`<li>${L(x)}</li>`).join('')}</ol><p class="lede">${L(s.timeline)} ${V()}</p></section>
-  <section class="card"><h3>${L(UI.showOp)}</h3><pre class="letter" id="optext">${esc(opText)}</pre><div class="btns"><button class="btn ghost" type="button" data-copy="optext">${L(UI.copy)}</button></div></section>`;
+  const ck=store.get('ss_ck_'+svcId,{});const n=s.docs.filter((d,i)=>ck[i]).length;
+  return `${infographic()}
+  <section class="panel"><div class="ph">${I('doc')}<h2>${L(UI.docs)}</h2><span class="count" id="ckcount">${n}/${s.docs.length}</span></div>
+  <p class="fine">${L(UI.tapTick)}</p>
+  <div class="docs">${s.docs.map(([ic,t],i)=>`<button class="stk doc" type="button" data-ck="${i}" aria-pressed="${!!ck[i]}"><span class="tick">${I('check')}</span>${I(ic)}${L(t)}</button>`).join('')}</div></section>
+  <section class="panel"><div class="ph">${I('arrow')}<h2>${L(UI.steps)}</h2></div>
+  <ol class="steps">${s.steps.map(([ic,t],i)=>`<li><span class="badge ${['b-blue','b-peach','b-mint','b-lilac','b-butter','b-rose'][i%6]}">${I(ic)}<span class="n">${i+1}</span></span><span>${L(t)}</span></li>`).join('')}</ol></section>`;
 }
 function renderWrong(s){
   const it=s.issues.find(i=>i.id===issue);
   let detail='';
   if(it){
-    detail=`<section class="card"><h2>${L(it.label)}</h2>
-      ${it.fault?`<div class="okbox"><strong>${L(UI.notYou)}</strong></div>`:''}
-      <h3>${L(UI.means)}</h3><p>${L(it.means)}</p>
-      <h3>${L(UI.tryNow)}</h3><ul class="list">${it.tryNow.map(x=>`<li>${L(x)}</li>`).join('')}</ul>
-      <h3>${L(UI.whoFix)}</h3><dl class="who">${it.who.map(([a,b])=>`<dt>${L(a)}</dt><dd>${L(b)}</dd>`).join('')}</dl>
-    </section>
-    <section class="card"><h3>${L(UI.escH)}</h3><ol class="esc">${it.esc.map((x,i)=>`<li>${L(x)} ${it.escVerify.includes(i)?V():''}</li>`).join('')}</ol>
-      <button class="btn" type="button" data-tab="record" data-prefill="${it.id}">${L(UI.tRecord)} →</button></section>`;
+    detail=`<section class="panel">
+      <div class="ph"><span class="badge b-rose" style="width:44px;height:44px">${I(it.ic)}</span><h2>${L(it.label)}</h2></div>
+      ${it.fault?`<div class="fault"><span class="badge">${I('check')}</span>${L(UI.notYou)}</div>`:''}
+      <p class="means">${L(it.means)}</p>
+      <h3>${L(UI.tryNow)}</h3>
+      <div class="dos">${it.tryNow.map(([ic,t])=>`<div class="do"><span class="badge b-mint">${I(ic)}</span>${L(t)}</div>`).join('')}</div>
+      <h3>${L(UI.whoFix)}</h3>
+      <div class="people">${it.who.map(([ic,t])=>`<span class="person"><span class="badge">${I(ic)}</span>${L(t)}</span>`).join('')}</div>
+      <h3>${L(UI.escH)}</h3>
+      <ol class="ladder">${it.esc.map(([t,v])=>`<li>${L(t)} ${v?VER():''}</li>`).join('')}</ol>
+      <button class="stk btn b-lilac" type="button" data-tab="record" data-prefill="${it.id}">${I('mega')}${L(UI.tRecord)}</button>
+    </section>`;
   }
-  return `<p class="assist-note">${L(UI.aNoteWrong)}</p>
-  <section class="card"><h2>${L(UI.pickIssue)}</h2><p class="lede">${L(UI.pickHint)}</p>
-  <div class="chips">${s.issues.map(i=>`<button class="chip" type="button" data-issue="${i.id}" aria-pressed="${issue===i.id}">${L(i.label)}</button>`).join('')}</div></section>
+  return `<section class="panel"><div class="ph">${I('warn')}<h2>${L(UI.pickIssue)}</h2></div>
+  <div class="issues">${s.issues.map(i=>`<button class="stk iss" type="button" data-issue="${i.id}" aria-pressed="${issue===i.id}"><span class="badge">${I(i.ic)}</span>${L(i.label)}</button>`).join('')}</div></section>
   ${detail}
-  <div class="stampbox"><strong>${lang==='hi'?'OTP, PIN या पासवर्ड किसी के साथ साझा न करें':'Never share your OTP, PIN or password'}</strong><p>${lang==='hi'?'मदद करने वाला व्यक्ति भी नहीं। OTP ख़ुद टाइप करें।':'Not even with someone helping you. Type the OTP yourself.'}</p></div>`;
+  <div class="otpwarn"><span class="badge no">${I('lock')}</span>${L(UI.otp)}</div>`;
 }
 function today(){return new Date().toISOString().slice(0,10)}
 function renderRecord(s){
   const draft=store.get('ss_draft_'+svcId,{});
   const tracks=store.get('ss_track',[]).filter(t=>t.svc===svcId);
   const pre=draft.issue||issue||s.issues[0].id;
-  return `<p class="assist-note">${L(UI.aNoteRec)}</p>
-  <section class="card"><h2>${L(UI.recH)}</h2><p class="lede">${L(UI.recP)}</p>
+  const lb=(ic,t)=>`<span class="lb">${I(ic)}${L(t)}</span>`;
+  return `<section class="panel"><div class="ph">${I('pen')}<h2>${L(UI.recH)}</h2></div>
   <form id="recform">
     <div class="row">
-      <label for="f-date">${L(UI.fDate)}<input type="date" id="f-date" value="${esc(draft.date||today())}"></label>
-      <label for="f-place">${L(UI.fPlace)}<input type="text" id="f-place" value="${esc(draft.place||'')}" placeholder="${svcId==='csc'?'CSC, Ward 4, Ranchi':'SBI branch, Manika block'}"></label>
+      <label for="f-date">${lb('cal',UI.fDate)}<input type="date" id="f-date" value="${esc(draft.date||today())}"></label>
+      <label for="f-place">${lb('home',UI.fPlace)}<input type="text" id="f-place" value="${esc(draft.place||'')}" placeholder="${esc(s.placeEx)}"></label>
     </div>
     <div class="row">
-      <label for="f-issue">${L(UI.fIssue)}<select id="f-issue">${s.issues.map(i=>`<option value="${i.id}" ${pre===i.id?'selected':''}>${L(i.label)}</option>`).join('')}</select></label>
-      <label for="f-paid">${L(UI.fPaid)}<input type="number" id="f-paid" min="0" inputmode="numeric" value="${esc(draft.paid||'')}" placeholder="0"></label>
+      <label for="f-issue">${lb('warn',UI.fIssue)}<select id="f-issue">${s.issues.map(i=>`<option value="${i.id}" ${pre===i.id?'selected':''}>${L(i.label)}</option>`).join('')}</select></label>
+      <label for="f-paid">${lb('rupee',UI.fPaid)}<input type="number" id="f-paid" min="0" inputmode="numeric" value="${esc(draft.paid||'')}" placeholder="0"></label>
     </div>
-    <label for="f-detail">${L(UI.fDetail)}<textarea id="f-detail">${esc(draft.detail||'')}</textarea></label>
-    <p class="evid">${L(UI.noPersonal)}</p>
-    <button class="btn" type="submit">${L(UI.make)}</button>
+    <label for="f-detail">${lb('sms',UI.fDetail)}<textarea id="f-detail">${esc(draft.detail||'')}</textarea></label>
+    <p class="hint">${I('lock')}${L(UI.noPersonal)}</p>
+    <button class="stk btn b-mint" type="submit">${I('pen')}${L(UI.make)}</button>
   </form>
-  <div id="letterbox" hidden><h3>${L(UI.letterH)}</h3><pre class="letter" id="letter"></pre>
-    <div class="btns"><button class="btn ghost" type="button" data-copy="letter">${L(UI.copy)}</button></div>
-    <p><strong>${L(UI.whereSend)}:</strong> ${L(s.submitTo)}</p></div>
+  <div id="letterbox" hidden style="display:grid;gap:10px"><pre class="letter" id="letter"></pre>
+    <div class="btns"><button class="stk btn" type="button" data-copy="letter">${I('copy')}${L(UI.copy)}</button></div>
+    <div class="do"><span class="badge b-lilac">${I('send')}</span><span><b>${L(UI.whereSend)}:</b> ${L(s.submitTo)}</span></div></div>
   </section>
-  <section class="card"><h2>${L(UI.trackH)}</h2><p class="lede">${L(UI.trackP)}</p>
+  <section class="panel"><div class="ph">${I('search')}<h2>${L(UI.trackH)}</h2></div>
   <form id="trkform"><div class="row">
-    <label for="t-ref">${L(UI.fRef)}<input type="text" id="t-ref" required placeholder="DORD/E/2026/0012345"></label>
-    <label for="t-date">${L(UI.fFiled)}<input type="date" id="t-date" required value="${today()}"></label>
-    <label for="t-where">${L(UI.fWhere)}<input type="text" id="t-where" placeholder="${svcId==='csc'?'CPGRAMS':'Block office'}"></label>
-  </div><button class="btn ghost" type="submit">${L(UI.save)}</button></form>
-  <div class="track">${tracks.length?tracks.map(trackRow).join(''):`<p class="empty">${L(UI.none)}</p>`}</div>
+    <label for="t-ref">${lb('receipt',UI.fRef)}<input type="text" id="t-ref" required placeholder="DORD/E/2026/0012345"></label>
+    <label for="t-date">${lb('cal',UI.fFiled)}<input type="date" id="t-date" required value="${today()}"></label>
+    <label for="t-where">${lb('building',UI.fWhere)}<input type="text" id="t-where" placeholder="${svcId==='csc'?'CPGRAMS':'Block office'}"></label>
+  </div><button class="stk btn" type="submit">${I('check')}${L(UI.save)}</button></form>
+  <div class="track">${tracks.length?tracks.map(trackRow).join(''):`<p class="empty">${I('receipt')}${L(UI.none)}</p>`}</div>
   </section>`;
 }
 function trackRow(t){
   const s=SERVICES[t.svc];
   const d=Math.max(0,Math.floor((Date.now()-new Date(t.date+'T00:00:00').getTime())/864e5));
-  const late=d>s.deadline, pct=Math.min(100,Math.round(d/s.deadline*100));
-  return `<div class="trk"><div style="min-width:0"><strong style="overflow-wrap:anywhere">${esc(t.ref)}</strong><div class="meta">${esc(t.where||'')} · ${esc(t.date)} · ${lang==='hi'?`${s.deadline} ${L(UI.of)} ${d}`:`${d} ${L(UI.of)} ${s.deadline}`} ${L(UI.daysUsed)} (${L(s.deadlineLabel)})</div></div>
-  <span class="status ${late?'late':'wait'}">${late?L(UI.overdue):L(UI.onTime)}</span>
-  <div class="bar"><i class="${late?'late':''}" style="width:${pct}%"></i></div>
-  ${late?`<p class="meta" style="grid-column:1/-1"><strong>${L(UI.nextEsc)}:</strong> ${L(s.overdueNext)} ${V()}</p>`:''}
+  const late=d>s.deadline;
+  return `<div class="trk">${RING(Math.round(d/s.deadline*100),late?'#C2410C':'#1F7A46',`${d}/${s.deadline}`)}
+  <div style="min-width:0"><strong style="overflow-wrap:anywhere">${esc(t.ref)}</strong><div class="meta">${esc(t.where||'')} · ${esc(t.date)} · ${L(s.deadlineLabel)} ${s.deadline} ${L(UI.days)}</div></div>
+  <span class="pill ${late?'late':'ok'}">${late?L(UI.overdue):L(UI.onTime)}</span>
+  ${late?`<p class="next">${I('arrow')} ${L(s.overdueNext)} ${VER()}</p>`:''}
   <button class="x" type="button" data-rm="${t.id}">${L(UI.remove)}</button></div>`;
 }
 function buildLetter(s,f){
   const it=s.issues.find(i=>i.id===f.issue);
   if(lang==='hi'){
-    return `सेवा में,\nसंबंधित अधिकारी\n\nविषय: ${L(s.name)} — ${L(it.label)}\n\nमहोदय/महोदया,\n\nदिनांक ${f.date} को ${f.place||'[जगह]'} पर मेरे साथ यह समस्या हुई: ${L(it.label)}।${f.paid?`\nमुझसे ₹${f.paid} माँगे गए।`:''}${f.detail?`\n\n${f.detail}`:''}\n\nकृपया इस मामले की जाँच करें और मुझे लिखित में बताएँ कि क्या कार्रवाई हुई। कृपया इस शिकायत की तारीख़ वाली पावती / रेफ़रेंस नंबर दें।\n\nनाम: ____________\nगाँव / वार्ड: ____________\nदिनांक: ${today()}\nहस्ताक्षर / अँगूठा: ____________`;
+    return `सेवा में,\nसंबंधित अधिकारी\n\nविषय: ${L(s.name)} — ${L(it.label)}\n\nमहोदय/महोदया,\n\nदिनांक ${f.date} को ${f.place||'[जगह]'} पर मेरे साथ यह समस्या हुई: ${L(it.label)}।${f.paid?`\nमुझसे ₹${f.paid} माँगे गए।`:''}${f.detail?`\n\n${f.detail}`:''}\n\nकृपया जाँच करें और मुझे लिखित में बताएँ कि क्या कार्रवाई हुई। कृपया तारीख़ वाली पावती / रेफ़रेंस नंबर दें।\n\nनाम: ____________\nगाँव / वार्ड: ____________\nदिनांक: ${today()}\nहस्ताक्षर / अँगूठा: ____________`;
   }
-  return `To,\nThe concerned officer\n\nSubject: ${L(s.name)} — ${L(it.label)}\n\nSir/Madam,\n\nOn ${f.date}, at ${f.place||'[place]'}, I faced this problem: ${L(it.label).toLowerCase()}.${f.paid?`\nI was asked to pay ₹${f.paid}.`:''}${f.detail?`\n\n${f.detail}`:''}\n\nPlease look into this and tell me in writing what action is taken. Please give me a dated acknowledgement or reference number for this complaint.\n\nName: ____________\nVillage / Ward: ____________\nDate: ${today()}\nSignature / thumb impression: ____________`;
+  return `To,\nThe concerned officer\n\nSubject: ${L(s.name)} — ${L(it.label)}\n\nSir/Madam,\n\nOn ${f.date}, at ${f.place||'[place]'}, I faced this problem: ${L(it.label)}.${f.paid?`\nI was asked to pay ₹${f.paid}.`:''}${f.detail?`\n\n${f.detail}`:''}\n\nPlease look into this and tell me in writing what action is taken. Please give me a dated acknowledgement or reference number.\n\nName: ____________\nVillage / Ward: ____________\nDate: ${today()}\nSignature / thumb impression: ____________`;
 }
+
+/* ---------- events ---------- */
 app.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.act==='voice'){view='voice';if(!convo.length)vReset();render();window.scrollTo(0,0);return}
+  if(b.dataset.act==='home'){demoRun=false;stopSpeaking();view='home';render();window.scrollTo(0,0);return}
   if(b.dataset.svc){svcId=b.dataset.svc;view='svc';tab='before';issue=null;render();window.scrollTo(0,0);return}
-  if(b.dataset.act==='home'){view='home';render();return}
+  if(view==='voice'){
+    if(b.id==='mic'){micClick();return}
+    if(b.dataset.say){demoRun=false;userSays(L(SUGSAY[b.dataset.say]||SUG[b.dataset.say][1]));return}
+    if(b.id==='vspk'){voiceOn=!voiceOn;store.set('ss_voice',voiceOn);if(!voiceOn)stopSpeaking();renderVoice();return}
+    if(b.id==='vstop'){stopSpeaking();return}
+    if(b.id==='vdemo'){runDemo();return}
+    if(b.id==='vreset'){demoRun=false;stopSpeaking();vReset();renderVoice();return}
+    if(b.dataset.openform){svcId=vctx.formSvc||'csc';view='svc';tab='record';stopSpeaking();render();window.scrollTo(0,0);return}
+    return;
+  }
   if(b.dataset.tab){if(b.dataset.prefill){const d=store.get('ss_draft_'+svcId,{});d.issue=b.dataset.prefill;store.set('ss_draft_'+svcId,d)}tab=b.dataset.tab;render();return}
-  if(b.dataset.issue){issue=b.dataset.issue;render();return}
+  if(b.dataset.issue){issue=b.dataset.issue;render();const p=document.querySelectorAll('.panel')[1];p&&p.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.dataset.ck!==undefined){const ck=store.get('ss_ck_'+svcId,{});ck[b.dataset.ck]=!ck[b.dataset.ck];store.set('ss_ck_'+svcId,ck);b.setAttribute('aria-pressed',!!ck[b.dataset.ck]);
+    document.getElementById('ckcount').textContent=SERVICES[svcId].docs.filter((d,i)=>ck[i]).length+'/'+SERVICES[svcId].docs.length;return}
   if(b.dataset.rm){store.set('ss_track',store.get('ss_track',[]).filter(t=>t.id!==b.dataset.rm));render();return}
-  if(b.dataset.copy){const el=document.getElementById(b.dataset.copy);const txt=el.textContent;
-    const done=()=>{b.textContent=L(UI.copied);setTimeout(()=>b.textContent=L(UI.copy),1500)};
-    const fail=()=>{const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent=L(UI.copyFail)};
+  if(b.dataset.copy){const el=document.getElementById(b.dataset.copy);const txt=el.textContent;const lab=b.innerHTML;
+    const done=()=>{b.innerHTML=I('check')+L(UI.copied);setTimeout(()=>b.innerHTML=lab,1500)};
+    const fail=()=>{const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.innerHTML=L(UI.copyFail)};
     try{navigator.clipboard.writeText(txt).then(done,fail)}catch(err){fail()}}
 });
-app.addEventListener('change',e=>{
-  const c=e.target;if(c.dataset.ck!==undefined){const ck=store.get('ss_ck_'+svcId,{});ck[c.dataset.ck]=c.checked;store.set('ss_ck_'+svcId,ck);c.closest('.check').classList.toggle('done',c.checked)}
-});
 app.addEventListener('submit',e=>{
-  e.preventDefault();const s=SERVICES[svcId];
+  e.preventDefault();
+  if(e.target.id==='vform'){const i=document.getElementById('vtext');const v=i.value;i.value='';demoRun=false;userSays(v);return}
+  const s=SERVICES[svcId];
   if(e.target.id==='recform'){
     const f={date:document.getElementById('f-date').value,place:document.getElementById('f-place').value.trim(),issue:document.getElementById('f-issue').value,paid:document.getElementById('f-paid').value,detail:document.getElementById('f-detail').value.trim()};
     store.set('ss_draft_'+svcId,f);
@@ -727,9 +806,7 @@ app.addEventListener('submit',e=>{
   }
 });
 document.getElementById('home-btn').onclick=()=>{demoRun=false;stopSpeaking();view='home';render()};
-function setLang(l){if(l===lang)return;lang=l;store.set('ss_lang',lang);if(convo.length){demoRun=false;stopSpeaking();vReset()}render()}
-document.getElementById('lang-en').onclick=()=>setLang('en');
-document.getElementById('lang-hi').onclick=()=>setLang('hi');
+document.getElementById('lang-btn').onclick=()=>{lang=lang==='en'?'hi':'en';store.set('ss_lang',lang);if(convo.length){demoRun=false;stopSpeaking();vReset()}render()};
 document.getElementById('assist-btn').onclick=()=>{assist=!assist;store.set('ss_assist',assist);render()};
 render();
 })();
