@@ -699,7 +699,7 @@ let curAudio=null, speakSeq=0, ttsNoHi=false;
 function clipFor(text){for(const k of CLIPS){const v=SAY[k]&&SAY[k][lang];if(typeof v==='string'&&v===text)return k}return null}
 function setSpeaking(on){vState=on?'speaking':(vState==='speaking'?'idle':vState);vRefreshState()}
 function playClip(key,seq){return new Promise((res,rej)=>{
-  let a;try{a=new Audio('audio/'+lang+'/'+key+'.m4a')}catch(e){rej(e);return}
+  let a;try{a=new Audio('audio/'+lang+'/'+key+'.mp4')}catch(e){rej(e);return}
   curAudio=a;
   a.onplaying=()=>{if(seq===speakSeq)setSpeaking(true)};
   a.onended=()=>{if(curAudio===a)curAudio=null;if(seq===speakSeq)setSpeaking(false);res()};

@@ -2,11 +2,11 @@
 """Record Saathi's scripted replies as audio files (macOS only).
 
 Uses the built-in `say` voices Lekha (Hindi) and Tara (Indian English),
-then converts to small mono AAC .m4a files with `afconvert`.
+then converts to small mono AAC .mp4 files with `afconvert`.
 
     python3 tools/make_audio.py
 
-Writes audio/en/<key>.m4a and audio/hi/<key>.m4a. The keys must match the
+Writes audio/en/<key>.mp4 and audio/hi/<key>.mp4. The keys must match the
 `audio` keys used in index.html. The text here is written for listening:
 web addresses and abbreviations are spelled out the way they should be said.
 """
@@ -106,10 +106,10 @@ def main():
             os.makedirs(out_dir, exist_ok=True)
             for key, texts in SCRIPT.items():
                 aiff = os.path.join(tmp, f"{lang}-{key}.aiff")
-                out = os.path.join(out_dir, f"{key}.m4a")
+                out = os.path.join(out_dir, f"{key}.mp4")
                 subprocess.run(["say", "-v", voice, "-r", str(rate), "-o", aiff, texts[lang]], check=True)
                 subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", "32000", "-c", "1", aiff, out], check=True)
-                print(f"{lang}/{key}.m4a", os.path.getsize(out), "bytes")
+                print(f"{lang}/{key}.mp4", os.path.getsize(out), "bytes")
     return 0
 
 
